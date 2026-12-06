@@ -162,6 +162,11 @@
     <string name="error_reanalysis_failed">重新分析失敗</string>
     <string name="error_no_api_key">請在設定中輸入你的 OpenRouter API 金鑰。</string>
     <string name="error_ai_disabled">AI 功能已在設定中停用。</string>
+    <string name="error_barcode_disabled">條碼查詢已在設定中關閉。</string>
+    <string name="food_scan_barcode_cd">掃描條碼</string>
+    <string name="scan_hint">將相機對準條碼</string>
+    <string name="barcode_found_notice">來自 Open Food Facts，每 100 公克。用「調整總重量」設定你吃了多少。</string>
+    <string name="barcode_not_found">Open Food Facts 中沒有條碼 %1$s。請依包裝標示輸入數值。</string>
     <string name="error_invalid_nutrition">請輸入名稱、大於零的熱量，以及不為負數的營養數值。</string>
     <string name="analysis_detail_prompt">補充份量、烹調用油、醬料和隱藏食材等細節，然後重新分析。</string>
     <string name="analysis_uncertain_title">這個估算不太確定</string>
@@ -222,6 +227,8 @@
     <string name="settings_almost_there">「快完成了」鼓勵提醒</string>
     <string name="settings_eating_window_reminder">進食時段即將結束提醒</string>
     <string name="settings_section_ai">AI / API</string>
+    <string name="settings_barcode_lookup">條碼查詢</string>
+    <string name="settings_barcode_lookup_desc">掃描的條碼會傳送到 Open Food Facts（openfoodfacts.org）以取得標示數值。只傳送條碼數字。不需 AI 或 API 金鑰；預設關閉。</string>
     <string name="settings_ai_food_analysis">AI 食物分析</string>
     <string name="settings_ai_chain_desc">每次分析只會向你選擇的模型傳送一次請求。如果結果不確定，由你決定下一步：補充細節，或在有更強模型可用時用它重試一次。</string>
     <string name="settings_ai_off_desc">AI 分析已關閉。分析按鈕已隱藏，應用程式不會進行任何網路連線。</string>

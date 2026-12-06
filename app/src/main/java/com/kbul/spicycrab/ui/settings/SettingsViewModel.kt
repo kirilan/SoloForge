@@ -94,6 +94,7 @@ class SettingsViewModel @Inject constructor(
         settings.setFoodAnalysisModelCustomId(modelId)
     }
 
+    fun setBarcodeLookupEnabled(value: Boolean) = viewModelScope.launch { settings.setBarcodeLookupEnabled(value) }
     fun setFoodAnalysisEndpoint(url: String) = viewModelScope.launch { settings.setFoodAnalysisEndpoint(url) }
 
     fun setWeightUnitKg(value: Boolean) = viewModelScope.launch { settings.setWeightUnitKg(value) }

@@ -1,6 +1,6 @@
 # Solo Forge — Project Context
 
-A **local-first Android fitness app**. No backend, no auth, no analytics, no cloud telemetry. The only outbound network call is AI food analysis via the user's own OpenRouter API key — and even that can be switched off entirely in Settings.
+A **local-first Android fitness app**. No backend, no auth, no analytics, no cloud telemetry. The only outbound network calls are AI food analysis via the user's own OpenRouter API key (switchable off entirely in Settings) and, only if the user opts in, a barcode lookup on Open Food Facts.
 
 ## Features
 
@@ -8,7 +8,7 @@ A **local-first Android fitness app**. No backend, no auth, no analytics, no clo
    - "Almost there" encouragement 1h before fast ends
    - "Eating window closing" 1h before window ends, scheduled when a completed fast ends
    - Cancellation is automatic when the user takes the opposite action
-2. **AI calorie counter** — user supplies their OpenRouter key, then either snaps a photo (with optional comment) or types a description ("100 g watermelon"); gets structured macros back, edits if needed, saves locally. Settings offers four tested model configurations plus a custom model id, each labelled with figures from this project's own eval; the default needs no decision from the user. Non-AI paths: manual entry and one-tap meal presets ("Quick add"). The `ai_features_enabled` setting (default on) hides every AI entry point.
+2. **AI calorie counter** — user supplies their OpenRouter key, then either snaps a photo (with optional comment) or types a description ("100 g watermelon"); gets structured macros back, edits if needed, saves locally. Settings offers four tested model configurations plus a custom model id, each labelled with figures from this project's own eval; the default needs no decision from the user. Non-AI paths: manual entry, one-tap meal presets ("Quick add"), and an opt-in barcode scan (ZXing on the CameraX frames, two matching frames required) that prefills the manual sheet with Open Food Facts per-100 g values; the user then scales to the grams eaten. The `ai_features_enabled` setting (default on) hides every AI entry point.
 3. **Weight tracking** — manual entries, line chart with goal-weight line, BMI with healthy range (only once a height is set), edit/delete, weekly weigh-in reminder. Food and weight entries have editable date/time (backdating allowed, future dates blocked).
 4. **Workout timer** — simple, interval, and exercise/rest timers with local workout logging and dashboard calorie bonus. Active phase, pause state, and accumulated exercise/rest time persist in Room across process or service death.
 5. **Body profile + goal calculator** — optional onboarding page after the trust intro, also in Settings → Body profile: height, sex (incl. "prefer not to say" = formula midpoint), birth year, activity, goal weight, pace. Every field is optional and the UI must say so; skipped fields fall back to defaults in `GoalCalculator` (Mifflin–St Jeor, calorie floor, no deficit under 18). Stored in DataStore (`BodyProfile`), backed up with settings.
@@ -213,6 +213,7 @@ F-Droid listing content is pulled from `fastlane/metadata/android/en-US/`. The O
 ## Privacy guarantees (don't break these)
 
 - **Only outbound host:** `openrouter.ai` — or, if the user picks the custom model and types an endpoint, that OpenAI-compatible server instead (https, or http only for localhost/private-network addresses; `AnalysisEndpoint` enforces it, since `network_security_config.xml` has to allow cleartext app-wide). Attribution headers and `json_object` mode go to OpenRouter only. Only when the user explicitly analyzes a food photo or text description. With the AI toggle off, zero network calls, whatever the endpoint. Verify with `adb shell` + a network monitor before any release.
+- **Second host, opt-in only:** `world.openfoodfacts.org`, behind `barcode_lookup_enabled` (default **off**, independent of the AI toggle). Only the barcode digits are sent, with a `SoloForge/<version>` User-Agent and no contact details; `FoodRepository` re-checks the setting before every request. With it off, zero requests.
 - No analytics SDKs. No crash reporters. No Firebase. No Google Play Services dependency.
 - No `READ_CONTACTS`, no `READ_LOGS`, no broad media permissions.
 - `INTERNET` is declared because Ktor needs it; nothing else should use it.

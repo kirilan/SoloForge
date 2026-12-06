@@ -39,9 +39,10 @@ fun ManualFoodSheet(
     onSave: (FoodEntry) -> Unit,
     onSaveAsPreset: (FoodEntry) -> Unit,
     onDismiss: () -> Unit,
+    prefill: ManualPrefill? = null,
 ) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-    var draft by remember { mutableStateOf(emptyDraft()) }
+    var draft by remember { mutableStateOf(prefill?.draft ?: emptyDraft()) }
 
     val canSave = draft.hasValidNutrition()
 
@@ -55,9 +56,9 @@ fun ManualFoodSheet(
         ) {
             Text(stringResource(R.string.manual_title), style = MaterialTheme.typography.headlineMedium)
             Text(
-                stringResource(R.string.manual_desc),
+                prefill?.notice ?: stringResource(R.string.manual_desc),
                 style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                color = if (prefill != null && prefill.draft == null) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
             )
 
             OutlinedTextField(

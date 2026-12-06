@@ -164,6 +164,11 @@
     <string name="error_reanalysis_failed">Échec de la nouvelle analyse</string>
     <string name="error_no_api_key">Définissez votre clé d\'API OpenRouter dans les réglages.</string>
     <string name="error_ai_disabled">Les fonctions d\'IA sont désactivées dans les réglages.</string>
+    <string name="error_barcode_disabled">La recherche par code-barres est désactivée dans les paramètres.</string>
+    <string name="food_scan_barcode_cd">Scanner un code-barres</string>
+    <string name="scan_hint">Dirigez l’appareil photo vers le code-barres</string>
+    <string name="barcode_found_notice">Depuis Open Food Facts, pour 100 g. Utilisez « Ajuster le poids total » pour indiquer la quantité mangée.</string>
+    <string name="barcode_not_found">Le code-barres %1$s n’est pas dans Open Food Facts. Saisissez les valeurs de l’étiquette.</string>
     <string name="error_invalid_nutrition">Saisissez un nom, des calories positives et des valeurs nutritionnelles non négatives.</string>
     <string name="analysis_detail_prompt">Ajoutez des détails comme la taille de la portion, l\'huile de cuisson, les sauces et les ingrédients cachés, puis réanalysez.</string>
     <string name="analysis_uncertain_title">Cette estimation est incertaine</string>
@@ -226,6 +231,8 @@
     <string name="settings_almost_there">Encouragement « Presque fini »</string>
     <string name="settings_eating_window_reminder">Rappel de fermeture de la fenêtre d\'alimentation</string>
     <string name="settings_section_ai">IA / API</string>
+    <string name="settings_barcode_lookup">Recherche par code-barres</string>
+    <string name="settings_barcode_lookup_desc">Les codes-barres scannés sont envoyés à Open Food Facts (openfoodfacts.org) pour obtenir les valeurs de l’étiquette. Seul le numéro est envoyé. Fonctionne sans IA ni clé d’API ; désactivé par défaut.</string>
     <string name="settings_ai_food_analysis">Analyse des repas par IA</string>
     <string name="settings_ai_chain_desc">Chaque analyse envoie une requête au modèle choisi. Si le résultat est incertain, vous décidez : ajouter des détails ou réessayer une fois avec un modèle plus puissant, s\'il en existe un.</string>
     <string name="settings_ai_off_desc">L\'analyse par IA est désactivée. Les boutons d\'analyse sont masqués et l\'application n\'effectue aucun appel réseau.</string>

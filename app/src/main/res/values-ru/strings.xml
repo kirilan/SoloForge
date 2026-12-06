@@ -165,6 +165,11 @@
     <string name="error_reanalysis_failed">Повторный анализ не удался</string>
     <string name="error_no_api_key">Укажите ключ API OpenRouter в настройках.</string>
     <string name="error_ai_disabled">Функции ИИ отключены в настройках.</string>
+    <string name="error_barcode_disabled">Поиск по штрихкоду отключён в настройках.</string>
+    <string name="food_scan_barcode_cd">Сканировать штрихкод</string>
+    <string name="scan_hint">Наведите камеру на штрихкод</string>
+    <string name="barcode_found_notice">Из Open Food Facts, на 100 г. Нажмите «Изменить общий вес», чтобы указать, сколько вы съели.</string>
+    <string name="barcode_not_found">Штрихкода %1$s нет в Open Food Facts. Введите значения с этикетки.</string>
     <string name="error_invalid_nutrition">Укажите название, положительное число калорий и неотрицательные значения пищевой ценности.</string>
     <string name="analysis_detail_prompt">Добавьте детали — размер порции, масло, соусы, скрытые ингредиенты — и повторите анализ.</string>
     <string name="analysis_uncertain_title">Эта оценка ненадёжна</string>
@@ -228,6 +233,8 @@
     <string name="settings_almost_there">Подбадривание «Почти получилось»</string>
     <string name="settings_eating_window_reminder">Напоминание о закрытии пищевого окна</string>
     <string name="settings_section_ai">ИИ / API</string>
+    <string name="settings_barcode_lookup">Поиск по штрихкоду</string>
+    <string name="settings_barcode_lookup_desc">Отсканированные штрихкоды отправляются в Open Food Facts (openfoodfacts.org), чтобы получить данные с этикетки. Отправляется только номер штрихкода. Работает без ИИ и ключа API; по умолчанию выключено.</string>
     <string name="settings_ai_food_analysis">Анализ еды с помощью ИИ</string>
     <string name="settings_ai_chain_desc">Каждый анализ — один запрос к выбранной модели. Если результат неточен, решаете вы: добавить детали или один раз повторить с более сильной моделью, если она есть.</string>
     <string name="settings_ai_off_desc">Анализ ИИ выключен. Кнопки анализа скрыты, и приложение не делает никаких сетевых запросов.</string>

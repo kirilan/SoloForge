@@ -163,6 +163,11 @@
     <string name="error_reanalysis_failed">Yeniden analiz başarısız</string>
     <string name="error_no_api_key">Ayarlar\'dan OpenRouter API anahtarınızı girin.</string>
     <string name="error_ai_disabled">Yapay zekâ özellikleri Ayarlar\'da devre dışı.</string>
+    <string name="error_barcode_disabled">Barkod arama Ayarlar’da kapalı.</string>
+    <string name="food_scan_barcode_cd">Barkod tara</string>
+    <string name="scan_hint">Kamerayı barkoda doğrultun</string>
+    <string name="barcode_found_notice">Open Food Facts’ten, 100 g başına. Ne kadar yediğinizi “Toplam ağırlığı ayarla” ile girin.</string>
+    <string name="barcode_not_found">%1$s barkodu Open Food Facts’te yok. Etiketteki değerleri girin.</string>
     <string name="error_invalid_nutrition">Bir ad, pozitif kalori ve negatif olmayan besin değerleri girin.</string>
     <string name="analysis_detail_prompt">Porsiyon boyutu, pişirme yağı, soslar ve gizli malzemeler gibi ayrıntılar ekleyip yeniden analiz edin.</string>
     <string name="analysis_uncertain_title">Bu tahmin belirsiz</string>
@@ -224,6 +229,8 @@
     <string name="settings_almost_there">“Az kaldı” motivasyonu</string>
     <string name="settings_eating_window_reminder">Yeme penceresi kapanış hatırlatıcısı</string>
     <string name="settings_section_ai">YZ / API</string>
+    <string name="settings_barcode_lookup">Barkod arama</string>
+    <string name="settings_barcode_lookup_desc">Taranan barkodlar, etiket değerlerini almak için Open Food Facts’e (openfoodfacts.org) gönderilir. Yalnızca barkod numarası gönderilir. Yapay zekâ veya API anahtarı gerekmez; varsayılan olarak kapalı.</string>
     <string name="settings_ai_food_analysis">YZ ile yemek analizi</string>
     <string name="settings_ai_chain_desc">Her analiz, seçtiğiniz modele tek bir istek gönderir. Sonuç belirsizse kararı siz verirsiniz: ayrıntı ekleyin veya varsa daha güçlü bir modelle bir kez yeniden deneyin.</string>
     <string name="settings_ai_off_desc">YZ analizi kapalı. Analiz düğmeleri gizli ve uygulama hiçbir ağ isteği yapmaz.</string>

@@ -27,6 +27,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.kbul.spicycrab.R
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material.icons.outlined.QrCodeScanner
 import com.kbul.spicycrab.ui.common.energyUnit
 import com.kbul.spicycrab.ui.common.energyInt
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -46,6 +49,9 @@ fun FoodScreen(viewModel: FoodViewModel = hiltViewModel()) {
     val editing by viewModel.editing.collectAsStateWithLifecycle()
     val manualOpen by viewModel.manualOpen.collectAsStateWithLifecycle()
     val aiEnabled by viewModel.aiEnabled.collectAsStateWithLifecycle()
+    val barcodeEnabled by viewModel.barcodeEnabled.collectAsStateWithLifecycle()
+    val manualPrefill by viewModel.manualPrefill.collectAsStateWithLifecycle()
+    val lookingUp by viewModel.lookingUp.collectAsStateWithLifecycle()
     val analysisConfig by viewModel.analysisConfig.collectAsStateWithLifecycle()
 
     when (val m = mode) {
@@ -53,6 +59,9 @@ fun FoodScreen(viewModel: FoodViewModel = hiltViewModel()) {
             entries = entries,
             presets = presets,
             aiEnabled = aiEnabled,
+            barcodeEnabled = barcodeEnabled,
+            lookingUp = lookingUp,
+            onScanClick = { viewModel.goToScan() },
             onAddClick = { viewModel.goToCapture() },
             onDescribeClick = { viewModel.startTextEntry() },
             onManualClick = { viewModel.openManual() },
@@ -63,6 +72,11 @@ fun FoodScreen(viewModel: FoodViewModel = hiltViewModel()) {
         FoodUiMode.Capture -> CaptureScreen(
             onCaptured = viewModel::onCaptured,
             onCancel = viewModel::onCaptureCancelled,
+        )
+        FoodUiMode.Scan -> CaptureScreen(
+            onCaptured = {},
+            onCancel = viewModel::onCaptureCancelled,
+            onBarcode = viewModel::onBarcode,
         )
         is FoodUiMode.Analyze -> AnalyzeScreen(
             imageFile = m.imageFile,
@@ -94,6 +108,7 @@ fun FoodScreen(viewModel: FoodViewModel = hiltViewModel()) {
             onSave = viewModel::saveManual,
             onSaveAsPreset = viewModel::saveAsPreset,
             onDismiss = viewModel::dismissManual,
+            prefill = manualPrefill,
         )
     }
 }
@@ -103,6 +118,9 @@ private fun FoodListContent(
     entries: List<FoodEntry>,
     presets: List<MealPreset>,
     aiEnabled: Boolean,
+    barcodeEnabled: Boolean,
+    lookingUp: Boolean,
+    onScanClick: () -> Unit,
     onAddClick: () -> Unit,
     onDescribeClick: () -> Unit,
     onManualClick: () -> Unit,
@@ -121,6 +139,18 @@ private fun FoodListContent(
                     containerColor = MaterialTheme.colorScheme.secondaryContainer,
                 ) {
                     Icon(Icons.Outlined.Edit, contentDescription = stringResource(R.string.food_add_manual_cd))
+                }
+                if (barcodeEnabled) {
+                    SmallFloatingActionButton(
+                        onClick = onScanClick,
+                        containerColor = MaterialTheme.colorScheme.secondaryContainer,
+                    ) {
+                        if (lookingUp) {
+                            CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp)
+                        } else {
+                            Icon(Icons.Outlined.QrCodeScanner, contentDescription = stringResource(R.string.food_scan_barcode_cd))
+                        }
+                    }
                 }
                 if (aiEnabled) {
                     SmallFloatingActionButton(

@@ -6,6 +6,7 @@ import android.content.pm.PackageManager
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.camera.core.CameraSelector
+import androidx.camera.core.ImageAnalysis
 import androidx.camera.core.ImageCapture
 import androidx.camera.core.ImageCaptureException
 import androidx.camera.core.Preview
@@ -29,6 +30,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -46,11 +48,13 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import java.io.File
 import java.util.concurrent.Executor
+import java.util.concurrent.Executors
 
 @Composable
 fun CaptureScreen(
     onCaptured: (File) -> Unit,
     onCancel: () -> Unit,
+    onBarcode: ((String) -> Unit)? = null,
 ) {
     val context = LocalContext.current
     var hasPermission by remember {
@@ -78,15 +82,18 @@ fun CaptureScreen(
         return
     }
 
-    CameraContent(onCaptured = onCaptured, onCancel = onCancel)
+    CameraContent(onCaptured = onCaptured, onCancel = onCancel, onBarcode = onBarcode)
 }
 
 @Composable
-private fun CameraContent(onCaptured: (File) -> Unit, onCancel: () -> Unit) {
+/** With [onBarcode] set this is a scanner: frames go to [BarcodeAnalyzer] and there is no shutter. */
+private fun CameraContent(onCaptured: (File) -> Unit, onCancel: () -> Unit, onBarcode: ((String) -> Unit)?) {
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
     val executor = remember { ContextCompat.getMainExecutor(context) }
     val imageCapture = remember { ImageCapture.Builder().build() }
+    val analysisExecutor = remember { Executors.newSingleThreadExecutor() }
+    DisposableEffect(Unit) { onDispose { analysisExecutor.shutdown() } }
     var captureError by remember { mutableStateOf(false) }
     var isCapturing by remember { mutableStateOf(false) }
 
@@ -105,11 +112,17 @@ private fun CameraContent(onCaptured: (File) -> Unit, onCancel: () -> Unit) {
                             surfaceProvider = previewView.surfaceProvider
                         }
                         provider.unbindAll()
+                        val useCase = if (onBarcode == null) imageCapture else {
+                            ImageAnalysis.Builder()
+                                .setBackpressureStrategy(ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST)
+                                .build()
+                                .apply { setAnalyzer(analysisExecutor, BarcodeAnalyzer { code -> executor.execute { onBarcode(code) } }) }
+                        }
                         provider.bindToLifecycle(
                             lifecycleOwner,
                             CameraSelector.DEFAULT_BACK_CAMERA,
                             preview,
-                            imageCapture,
+                            useCase,
                         )
                     }.onFailure { captureError = true }
                 }, executor)
@@ -133,6 +146,11 @@ private fun CameraContent(onCaptured: (File) -> Unit, onCancel: () -> Unit) {
                     color = MaterialTheme.colorScheme.errorContainer,
                     style = MaterialTheme.typography.bodyMedium,
                 )
+            }
+            if (onBarcode != null) {
+                Text(stringResource(R.string.scan_hint), color = Color.White, style = MaterialTheme.typography.titleMedium)
+                Box(Modifier.height(24.dp))
+                return@Column
             }
             Button(
                 onClick = {

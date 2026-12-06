@@ -76,6 +76,8 @@ data class AppSettings(
     val foodAnalysisModelCustomId: String = "",
     // OpenAI-compatible base URL, used only with the custom model; blank means OpenRouter.
     val foodAnalysisEndpoint: String = "",
+    // Opt-in second outbound host (openfoodfacts.org); independent of the AI toggle.
+    val barcodeLookupEnabled: Boolean = false,
     val customFastHours: Int = 48,
     val profile: BodyProfile = BodyProfile(),
     // Display only: energy is always stored in kcal.
@@ -122,6 +124,7 @@ class SettingsRepo @Inject constructor(
         it[KEY_FOOD_MODEL_CUSTOM] = modelId.trim().take(MAX_MODEL_ID_LENGTH)
     }
 
+    suspend fun setBarcodeLookupEnabled(value: Boolean) = update { it[KEY_BARCODE_LOOKUP] = value }
     suspend fun setFoodAnalysisEndpoint(url: String) = update { it[KEY_FOOD_ENDPOINT] = url.trim().take(500) }
 
     // HC change token is device-specific operational state — not observed by UI, not backed up.
@@ -181,6 +184,7 @@ class SettingsRepo @Inject constructor(
         it[KEY_FOOD_MODEL] = s.foodAnalysisModel
         it[KEY_FOOD_MODEL_CUSTOM] = s.foodAnalysisModelCustomId
         it[KEY_FOOD_ENDPOINT] = s.foodAnalysisEndpoint
+        it[KEY_BARCODE_LOOKUP] = s.barcodeLookupEnabled
         it[KEY_CUSTOM_FAST_HOURS] = s.customFastHours
         it.putProfile(s.profile)
     }
@@ -229,6 +233,7 @@ class SettingsRepo @Inject constructor(
         foodAnalysisModel = this[KEY_FOOD_MODEL] ?: DEFAULT_ANALYSIS_MODEL_TOKEN,
         foodAnalysisModelCustomId = this[KEY_FOOD_MODEL_CUSTOM] ?: "",
         foodAnalysisEndpoint = this[KEY_FOOD_ENDPOINT] ?: "",
+        barcodeLookupEnabled = this[KEY_BARCODE_LOOKUP] ?: false,
         customFastHours = this[KEY_CUSTOM_FAST_HOURS] ?: 48,
         profile = BodyProfile(
             heightCm = this[KEY_HEIGHT_CM],
@@ -271,6 +276,7 @@ class SettingsRepo @Inject constructor(
         val KEY_FOOD_MODEL = stringPreferencesKey("food_analysis_model")
         val KEY_FOOD_MODEL_CUSTOM = stringPreferencesKey("food_analysis_model_custom")
         val KEY_FOOD_ENDPOINT = stringPreferencesKey("food_analysis_endpoint")
+        val KEY_BARCODE_LOOKUP = booleanPreferencesKey("barcode_lookup_enabled")
         val KEY_CUSTOM_FAST_HOURS = intPreferencesKey("custom_fast_hours")
         val KEY_HEIGHT_CM = intPreferencesKey("profile_height_cm")
         val KEY_SEX = stringPreferencesKey("profile_sex")

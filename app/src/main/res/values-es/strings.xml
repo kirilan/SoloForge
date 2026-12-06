@@ -163,6 +163,11 @@
     <string name="error_reanalysis_failed">Error al reanalizar</string>
     <string name="error_no_api_key">Configura tu clave de API de OpenRouter en Ajustes.</string>
     <string name="error_ai_disabled">Las funciones de IA están desactivadas en Ajustes.</string>
+    <string name="error_barcode_disabled">La búsqueda por código de barras está desactivada en Ajustes.</string>
+    <string name="food_scan_barcode_cd">Escanear un código de barras</string>
+    <string name="scan_hint">Apunta la cámara al código de barras</string>
+    <string name="barcode_found_notice">De Open Food Facts, por 100 g. Usa “Ajustar peso total” para indicar cuánto comiste.</string>
+    <string name="barcode_not_found">El código %1$s no está en Open Food Facts. Introduce los valores de la etiqueta.</string>
     <string name="error_invalid_nutrition">Introduce un nombre, calorías positivas y valores nutricionales no negativos.</string>
     <string name="analysis_detail_prompt">Añade detalles como el tamaño de la porción, aceite, salsas e ingredientes ocultos, y vuelve a analizar.</string>
     <string name="analysis_uncertain_title">Esta estimación es incierta</string>
@@ -224,6 +229,8 @@
     <string name="settings_almost_there">Ánimo «Ya casi»</string>
     <string name="settings_eating_window_reminder">Aviso de cierre de la ventana de alimentación</string>
     <string name="settings_section_ai">IA / API</string>
+    <string name="settings_barcode_lookup">Búsqueda por código de barras</string>
+    <string name="settings_barcode_lookup_desc">Los códigos escaneados se envían a Open Food Facts (openfoodfacts.org) para obtener los valores de la etiqueta. Solo se envía el número del código. Funciona sin IA ni clave de API; desactivado por defecto.</string>
     <string name="settings_ai_food_analysis">Análisis de comida con IA</string>
     <string name="settings_ai_chain_desc">Cada análisis envía una petición al modelo que elijas. Si el resultado es incierto, tú decides: añadir detalles o reintentar una vez con un modelo más potente, si existe.</string>
     <string name="settings_ai_off_desc">El análisis con IA está desactivado. Los botones de análisis están ocultos y la app no hace ninguna conexión de red.</string>

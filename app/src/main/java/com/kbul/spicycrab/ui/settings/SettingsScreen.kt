@@ -103,6 +103,12 @@ fun SettingsScreen(viewModel: SettingsViewModel = hiltViewModel()) {
         }
 
         SectionCard(stringResource(R.string.settings_section_ai)) {
+            SwitchRow(stringResource(R.string.settings_barcode_lookup), s.barcodeLookupEnabled, viewModel::setBarcodeLookupEnabled)
+            Text(
+                stringResource(R.string.settings_barcode_lookup_desc),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
             SwitchRow(stringResource(R.string.settings_ai_food_analysis), s.aiFeaturesEnabled, viewModel::setAiFeaturesEnabled)
             if (s.aiFeaturesEnabled) {
                 ApiKeyField(hasKey, viewModel::setApiKey, viewModel::clearApiKey)

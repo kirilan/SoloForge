@@ -9,6 +9,8 @@ import com.kbul.spicycrab.data.db.entities.MealPreset
 import com.kbul.spicycrab.data.prefs.SecureKeyStore
 import com.kbul.spicycrab.data.prefs.SettingsRepo
 import com.kbul.spicycrab.domain.health.HealthConnectRepository
+import com.kbul.spicycrab.network.OffProduct
+import com.kbul.spicycrab.network.OpenFoodFactsClient
 import com.kbul.spicycrab.network.OpenRouterClient
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.Flow
@@ -144,6 +146,7 @@ class FoodRepository @Inject constructor(
     private val dao: FoodEntryDao,
     private val presetDao: MealPresetDao,
     private val client: OpenRouterClient,
+    private val offClient: OpenFoodFactsClient,
     private val keyStore: SecureKeyStore,
     private val settings: SettingsRepo,
     private val healthConnect: HealthConnectRepository,
@@ -151,6 +154,14 @@ class FoodRepository @Inject constructor(
 ) {
 
     fun observeAll(): Flow<List<FoodEntry>> = dao.observeAll()
+
+    /** null result = not in Open Food Facts. The opt-in is re-checked here, before any request. */
+    suspend fun lookupBarcode(code: String): Result<OffProduct?> {
+        if (!settings.current().barcodeLookupEnabled) {
+            return Result.failure(IllegalStateException(context.getString(R.string.error_barcode_disabled)))
+        }
+        return offClient.product(code)
+    }
 
     suspend fun analyze(
         imageFile: File,

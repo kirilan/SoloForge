@@ -165,6 +165,11 @@
     <string name="error_reanalysis_failed">Re-analysis failed</string>
     <string name="error_no_api_key">Set your OpenRouter API key in Settings.</string>
     <string name="error_ai_disabled">AI features are disabled in Settings.</string>
+    <string name="error_barcode_disabled">Barcode lookup is turned off in Settings.</string>
+    <string name="food_scan_barcode_cd">Scan a barcode</string>
+    <string name="scan_hint">Point the camera at the barcode</string>
+    <string name="barcode_found_notice">From Open Food Facts, per 100 g. Use “Adjust total weight” to set how much you ate.</string>
+    <string name="barcode_not_found">Barcode %1$s isn’t in Open Food Facts. Enter the values from the label.</string>
     <string name="error_invalid_nutrition">Enter a name, positive calories, and non-negative nutrition values.</string>
     <string name="analysis_detail_prompt">Add details like portion size, cooking oil, sauces, and hidden ingredients, then re-analyze.</string>
     <string name="analysis_uncertain_title">This estimate is uncertain</string>
@@ -226,6 +231,8 @@
     <string name="settings_almost_there">“Almost there” encouragement</string>
     <string name="settings_eating_window_reminder">Eating-window-closing reminder</string>
     <string name="settings_section_ai">AI / API</string>
+    <string name="settings_barcode_lookup">Barcode lookup</string>
+    <string name="settings_barcode_lookup_desc">Scanned barcodes are sent to Open Food Facts (openfoodfacts.org) to fetch the label values. Only the barcode number is sent. Works without AI or an API key; off by default.</string>
     <string name="settings_ai_food_analysis">AI food analysis</string>
     <string name="settings_ai_chain_desc">Each analysis makes one request to the model you choose. If the result is uncertain, you decide what happens next: add details, or retry once with a stronger model where one exists.</string>
     <string name="settings_ai_off_desc">AI analysis is off. The analyze buttons are hidden and the app makes no network calls.</string>

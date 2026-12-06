@@ -163,6 +163,11 @@
     <string name="error_reanalysis_failed">Erneute Analyse fehlgeschlagen</string>
     <string name="error_no_api_key">Hinterlege deinen OpenRouter-API-Schlüssel in den Einstellungen.</string>
     <string name="error_ai_disabled">KI-Funktionen sind in den Einstellungen deaktiviert.</string>
+    <string name="error_barcode_disabled">Die Barcode-Suche ist in den Einstellungen ausgeschaltet.</string>
+    <string name="food_scan_barcode_cd">Barcode scannen</string>
+    <string name="scan_hint">Richte die Kamera auf den Barcode</string>
+    <string name="barcode_found_notice">Von Open Food Facts, pro 100 g. Mit „Gesamtgewicht anpassen“ stellst du ein, wie viel du gegessen hast.</string>
+    <string name="barcode_not_found">Barcode %1$s ist nicht in Open Food Facts. Gib die Werte vom Etikett ein.</string>
     <string name="error_invalid_nutrition">Gib einen Namen, positive Kalorien und nicht negative Nährwerte ein.</string>
     <string name="analysis_detail_prompt">Ergänze Details wie Portionsgröße, Speiseöl, Soßen und versteckte Zutaten und analysiere dann erneut.</string>
     <string name="analysis_uncertain_title">Diese Schätzung ist unsicher</string>
@@ -224,6 +229,8 @@
     <string name="settings_almost_there">„Fast geschafft“-Ermutigung</string>
     <string name="settings_eating_window_reminder">Erinnerung: Essensfenster schließt</string>
     <string name="settings_section_ai">KI / API</string>
+    <string name="settings_barcode_lookup">Barcode-Suche</string>
+    <string name="settings_barcode_lookup_desc">Gescannte Barcodes werden an Open Food Facts (openfoodfacts.org) gesendet, um die Nährwerte abzurufen. Nur die Barcode-Nummer wird gesendet. Funktioniert ohne KI und API-Schlüssel; standardmäßig aus.</string>
     <string name="settings_ai_food_analysis">KI-Essensanalyse</string>
     <string name="settings_ai_chain_desc">Jede Analyse sendet eine Anfrage an das gewählte Modell. Ist das Ergebnis unsicher, entscheidest du: Details ergänzen oder einmal mit einem stärkeren Modell wiederholen, sofern vorhanden.</string>
     <string name="settings_ai_off_desc">KI-Analyse ist aus. Die Analyse-Buttons sind ausgeblendet und die App macht keinerlei Netzwerkzugriffe.</string>
