@@ -291,6 +291,7 @@
     <string name="notif_workout_title">Treino · %1$s</string>
     <string name="notif_workout_title_plain">Treino</string>
     <string name="notif_workout_active">Ativo</string>
+    <string name="notif_workout_stop">Parar</string>
     <string name="reminder_almost_there_title">Quase lá</string>
     <string name="reminder_window_title">Janela de alimentação fechando</string>
     <string name="reminder_window_message">Sua janela de alimentação fecha em 1 hora. Planeje sua última refeição.</string>

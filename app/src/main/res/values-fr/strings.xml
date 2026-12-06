@@ -291,6 +291,7 @@
     <string name="notif_workout_title">Séance · %1$s</string>
     <string name="notif_workout_title_plain">Séance</string>
     <string name="notif_workout_active">Active</string>
+    <string name="notif_workout_stop">Arrêter</string>
     <string name="reminder_almost_there_title">Presque fini</string>
     <string name="reminder_window_title">La fenêtre d\'alimentation se ferme</string>
     <string name="reminder_window_message">Votre fenêtre d\'alimentation se ferme dans 1 heure. Prévoyez votre dernier repas.</string>

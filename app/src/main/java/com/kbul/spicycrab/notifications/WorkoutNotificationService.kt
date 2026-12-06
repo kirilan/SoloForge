@@ -391,6 +391,14 @@ class WorkoutNotificationService : Service() {
             .setOnlyAlertOnce(true)
             .setPriority(NotificationCompat.PRIORITY_LOW)
             .setContentIntent(pi)
+            .addAction(
+                R.drawable.ic_notification,
+                getString(R.string.notif_workout_stop),
+                PendingIntent.getService(this, 1, stopIntent(this), PendingIntent.FLAG_IMMUTABLE),
+            )
+            .setDeleteIntent(
+                PendingIntent.getService(this, 2, restoreIntent(this), PendingIntent.FLAG_IMMUTABLE),
+            )
             .build()
     }
 

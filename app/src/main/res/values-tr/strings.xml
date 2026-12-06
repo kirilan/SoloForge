@@ -288,6 +288,7 @@
     <string name="notif_workout_title">Antrenman · %1$s</string>
     <string name="notif_workout_title_plain">Antrenman</string>
     <string name="notif_workout_active">Etkin</string>
+    <string name="notif_workout_stop">Durdur</string>
     <string name="reminder_almost_there_title">Az kaldı</string>
     <string name="reminder_window_title">Yeme penceresi kapanıyor</string>
     <string name="reminder_window_message">Yeme pencereniz 1 saat içinde kapanıyor. Son öğününüzü planlayın.</string>

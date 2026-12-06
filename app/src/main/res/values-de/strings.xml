@@ -288,6 +288,7 @@
     <string name="notif_workout_title">Training · %1$s</string>
     <string name="notif_workout_title_plain">Training</string>
     <string name="notif_workout_active">Aktiv</string>
+    <string name="notif_workout_stop">Beenden</string>
     <string name="reminder_almost_there_title">Fast geschafft</string>
     <string name="reminder_window_title">Essensfenster schließt</string>
     <string name="reminder_window_message">Dein Essensfenster schließt in 1 Stunde. Plane deine letzte Mahlzeit.</string>

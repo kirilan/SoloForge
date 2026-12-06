@@ -294,6 +294,7 @@
     <string name="notif_workout_title">Тренировка · %1$s</string>
     <string name="notif_workout_title_plain">Тренировка</string>
     <string name="notif_workout_active">Активна</string>
+    <string name="notif_workout_stop">Стоп</string>
     <string name="reminder_almost_there_title">Почти получилось</string>
     <string name="reminder_window_title">Пищевое окно закрывается</string>
     <string name="reminder_window_message">Ваше пищевое окно закроется через 1 час. Спланируйте последний приём пищи.</string>

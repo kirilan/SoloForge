@@ -285,6 +285,7 @@
     <string name="notif_workout_title">訓練 · %1$s</string>
     <string name="notif_workout_title_plain">訓練</string>
     <string name="notif_workout_active">進行中</string>
+    <string name="notif_workout_stop">停止</string>
     <string name="reminder_almost_there_title">快完成了</string>
     <string name="reminder_window_title">進食時段即將結束</string>
     <string name="reminder_window_message">你的進食時段將在 1 小時後結束。安排好最後一餐吧。</string>

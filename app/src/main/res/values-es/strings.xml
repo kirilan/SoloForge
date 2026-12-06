@@ -288,6 +288,7 @@
     <string name="notif_workout_title">Ejercicio · %1$s</string>
     <string name="notif_workout_title_plain">Ejercicio</string>
     <string name="notif_workout_active">Activo</string>
+    <string name="notif_workout_stop">Detener</string>
     <string name="reminder_almost_there_title">Ya casi</string>
     <string name="reminder_window_title">La ventana de alimentación se cierra</string>
     <string name="reminder_window_message">Tu ventana de alimentación se cierra en 1 hora. Planifica tu última comida.</string>
