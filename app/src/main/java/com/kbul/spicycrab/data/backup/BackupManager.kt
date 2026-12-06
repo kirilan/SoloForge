@@ -1,5 +1,6 @@
 package com.kbul.spicycrab.data.backup
 
+import com.kbul.spicycrab.widget.FastingWidget
 import android.content.Context
 import android.net.Uri
 import androidx.documentfile.provider.DocumentFile
@@ -311,6 +312,7 @@ class BackupManager @Inject constructor(
     }
 
     private suspend fun syncFastingSideEffects() {
+        FastingWidget.refresh(context)
         reminderScheduler.cancelAlmostThere()
         reminderScheduler.cancelEatingWindowClosing()
         val active = fastDao.getActive()

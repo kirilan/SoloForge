@@ -295,6 +295,7 @@
     <string name="channel_weight_reminders_desc">Lembrete semanal de pesagem</string>
     <string name="notif_fasting_title">Jejum · %1$s</string>
     <string name="notif_fasting_target">Meta às %1$s</string>
+    <string name="widget_fasting_description">Progresso do jejum num relance</string>
     <string name="notif_workout_title">Treino · %1$s</string>
     <string name="notif_workout_title_plain">Treino</string>
     <string name="notif_workout_active">Ativo</string>

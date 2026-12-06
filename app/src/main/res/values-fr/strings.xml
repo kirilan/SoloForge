@@ -295,6 +295,7 @@
     <string name="channel_weight_reminders_desc">Rappel de pesée hebdomadaire</string>
     <string name="notif_fasting_title">Jeûne · %1$s</string>
     <string name="notif_fasting_target">Objectif à %1$s</string>
+    <string name="widget_fasting_description">Votre jeûne en un coup d’œil</string>
     <string name="notif_workout_title">Séance · %1$s</string>
     <string name="notif_workout_title_plain">Séance</string>
     <string name="notif_workout_active">Active</string>

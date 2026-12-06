@@ -289,6 +289,7 @@
     <string name="channel_weight_reminders_desc">每週量體重提醒</string>
     <string name="notif_fasting_title">斷食 · %1$s</string>
     <string name="notif_fasting_target">%1$s 達成目標</string>
+    <string name="widget_fasting_description">斷食進度一目了然</string>
     <string name="notif_workout_title">訓練 · %1$s</string>
     <string name="notif_workout_title_plain">訓練</string>
     <string name="notif_workout_active">進行中</string>

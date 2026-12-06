@@ -292,6 +292,7 @@
     <string name="channel_weight_reminders_desc">Recordatorio semanal de pesaje</string>
     <string name="notif_fasting_title">Ayuno · %1$s</string>
     <string name="notif_fasting_target">Objetivo a las %1$s</string>
+    <string name="widget_fasting_description">Tu progreso de ayuno de un vistazo</string>
     <string name="notif_workout_title">Ejercicio · %1$s</string>
     <string name="notif_workout_title_plain">Ejercicio</string>
     <string name="notif_workout_active">Activo</string>

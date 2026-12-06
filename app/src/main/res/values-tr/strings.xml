@@ -292,6 +292,7 @@
     <string name="channel_weight_reminders_desc">Haftalık tartılma hatırlatıcısı</string>
     <string name="notif_fasting_title">Oruç · %1$s</string>
     <string name="notif_fasting_target">Hedef %1$s</string>
+    <string name="widget_fasting_description">Oruç ilerlemesi bir bakışta</string>
     <string name="notif_workout_title">Antrenman · %1$s</string>
     <string name="notif_workout_title_plain">Antrenman</string>
     <string name="notif_workout_active">Etkin</string>

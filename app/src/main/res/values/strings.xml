@@ -294,6 +294,7 @@
     <string name="channel_weight_reminders_desc">Weekly weigh-in reminder</string>
     <string name="notif_fasting_title">Fasting · %1$s</string>
     <string name="notif_fasting_target">Goal at %1$s</string>
+    <string name="widget_fasting_description">Fasting progress at a glance</string>
     <string name="notif_workout_title">Workout · %1$s</string>
     <string name="notif_workout_title_plain">Workout</string>
     <string name="notif_workout_active">Active</string>

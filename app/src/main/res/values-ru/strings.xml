@@ -298,6 +298,7 @@
     <string name="channel_weight_reminders_desc">Еженедельное напоминание о взвешивании</string>
     <string name="notif_fasting_title">Голодание · %1$s</string>
     <string name="notif_fasting_target">Цель в %1$s</string>
+    <string name="widget_fasting_description">Прогресс голодания с первого взгляда</string>
     <string name="notif_workout_title">Тренировка · %1$s</string>
     <string name="notif_workout_title_plain">Тренировка</string>
     <string name="notif_workout_active">Активна</string>

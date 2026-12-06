@@ -1,5 +1,6 @@
 package com.kbul.spicycrab.domain.fasting
 
+import com.kbul.spicycrab.widget.FastingWidget
 import android.content.Context
 import com.kbul.spicycrab.data.db.dao.FastSessionDao
 import com.kbul.spicycrab.data.db.entities.FastSession
@@ -128,6 +129,7 @@ class FastingRepository @Inject constructor(
     }
 
     suspend fun syncReminders() {
+        FastingWidget.refresh(context)
         reminderScheduler.cancelAlmostThere()
         reminderScheduler.cancelEatingWindowClosing()
         val currentSettings = settings.current()
