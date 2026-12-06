@@ -27,6 +27,8 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
 import com.kbul.spicycrab.R
+import com.kbul.spicycrab.ui.common.energyLabel
+import com.kbul.spicycrab.ui.common.EnergyField
 import com.kbul.spicycrab.domain.nutrition.AnalysisAction
 import com.kbul.spicycrab.domain.nutrition.NutritionEstimate
 import com.kbul.spicycrab.domain.nutrition.UncertaintyReason
@@ -150,7 +152,7 @@ private fun EstimateForm(
                 onApply = { newGrams -> onUpdate(scaleEstimate(est, newGrams)) },
                 modifier = Modifier.fillMaxWidth(),
             )
-            NumberField(stringResource(R.string.label_calories), est.kcal) { onUpdate(est.copy(kcal = it)) }
+            EnergyField(energyLabel(), est.kcal) { onUpdate(est.copy(kcal = it)) }
             NumberField(stringResource(R.string.label_protein_g), est.proteinG) { onUpdate(est.copy(proteinG = it)) }
             NumberField(stringResource(R.string.label_carbs_g), est.carbsG) { onUpdate(est.copy(carbsG = it)) }
             NumberField(stringResource(R.string.label_fat_g), est.fatG) { onUpdate(est.copy(fatG = it)) }

@@ -15,8 +15,11 @@
     <string name="label_item">Alimento</string>
     <string name="label_comment">Comentário</string>
     <string name="label_grams">Gramas</string>
-    <string name="label_calories">Calorias</string>
     <string name="label_calories_kcal">Calorias (kcal)</string>
+    <string name="label_energy_kj">Energia (kJ)</string>
+    <string name="manual_energy_kj_required">Energia (kJ) *</string>
+    <string name="unit_kcal">kcal</string>
+    <string name="unit_kj">kJ</string>
     <string name="label_protein_g">Proteínas (g)</string>
     <string name="label_carbs_g">Carboidratos (g)</string>
     <string name="label_fat_g">Gorduras (g)</string>
@@ -71,7 +74,7 @@
     <!-- Home -->
     <string name="home_today">Hoje</string>
     <string name="home_progress_calendar">Calendário de progresso</string>
-    <string name="home_kcal_of">%1$d / %2$d kcal</string>
+    <string name="home_kcal_of">%1$d / %2$d %3$s</string>
     <string name="home_kcal_bonus_suffix">" (+%1$d do treino)"</string>
     <string name="home_no_events">Nenhum registro para este dia.</string>
     <string name="home_journal">Diário</string>
@@ -84,7 +87,7 @@
     <string name="home_eating_window">Janela de alimentação</string>
     <string name="home_until_window_closes">%1$s até a janela fechar</string>
     <string name="home_todays_nutrition">Nutrição de hoje</string>
-    <string name="home_kcal_from_training">+%1$d kcal do treino</string>
+    <string name="home_kcal_from_training">+%1$d %2$s do treino</string>
     <plurals name="home_meals_tracked">
         <item quantity="one">%d refeição registrada hoje</item>
         <item quantity="many">%d refeições registradas hoje</item>
@@ -114,7 +117,7 @@
     <string name="food_analyze_photo">Analisar foto</string>
     <string name="food_empty_ai">Nenhuma refeição registrada ainda. Analise uma foto ou adicione uma refeição manualmente.</string>
     <string name="food_empty_manual">Nenhuma refeição registrada ainda. Adicione uma refeição manualmente.</string>
-    <string name="food_macros_line">%1$d kcal · P%2$d / C%3$d / G%4$d</string>
+    <string name="food_macros_line">%1$d %5$s · P%2$d / C%3$d / G%4$d</string>
     <string name="food_edit_title">Editar refeição</string>
     <string name="food_reanalyze_hint">Adicione um comentário descrevendo a refeição para reanalisar sem foto.</string>
     <string name="food_delete_entry">Excluir registro</string>
@@ -245,6 +248,7 @@
     <string name="settings_merge">Mesclar</string>
     <string name="settings_replace_everything">Substituir tudo</string>
     <string name="settings_use_kg">Usar quilogramas</string>
+    <string name="settings_use_kj">Mostrar energia em quilojoules (kJ)</string>
     <string name="settings_weigh_in_reminder">Lembrete semanal de pesagem</string>
     <string name="settings_day">Dia</string>
     <string name="settings_hour">Hora</string>
@@ -365,9 +369,9 @@
     <string name="profile_pace_fast">Mais rápido</string>
     <string name="profile_pace_per_week">%1$s %2$s por semana</string>
     <string name="profile_suggestion_title">Meta diária sugerida</string>
-    <string name="profile_suggestion_kcal">%1$d kcal</string>
+    <string name="profile_suggestion_kcal">%1$d %2$s</string>
     <string name="profile_suggestion_macros">Proteína %1$d g · Carboidratos %2$d g · Gordura %3$d g · Fibra %4$d g</string>
-    <string name="profile_maintenance">Cerca de %1$d kcal por dia mantêm seu peso atual.</string>
+    <string name="profile_maintenance">Cerca de %1$d %2$s por dia mantêm seu peso atual.</string>
     <string name="profile_eta">Nesse ritmo, você atingiria sua meta por volta de %1$s.</string>
     <string name="profile_need_weight">Informe seu peso atual para ver uma meta diária sugerida.</string>
     <string name="profile_need_logged_weight">Registre uma pesagem na aba Peso para ver uma meta diária sugerida.</string>

@@ -76,6 +76,8 @@ data class AppSettings(
     val foodAnalysisModelCustomId: String = "",
     val customFastHours: Int = 48,
     val profile: BodyProfile = BodyProfile(),
+    // Display only: energy is always stored in kcal.
+    val energyUnitKj: Boolean = false,
 )
 
 @Singleton
@@ -93,6 +95,7 @@ class SettingsRepo @Inject constructor(
     suspend fun setSavePhotoLocally(value: Boolean) = update { it[KEY_SAVE_PHOTO] = value }
     suspend fun setAiFeaturesEnabled(value: Boolean) = update { it[KEY_AI_ENABLED] = value }
     suspend fun setWeightUnitKg(value: Boolean) = update { it[KEY_WEIGHT_KG] = value }
+    suspend fun setEnergyUnitKj(value: Boolean) = update { it[KEY_ENERGY_KJ] = value }
     suspend fun setDefaultFastingMode(name: String) = update { it[KEY_DEFAULT_MODE] = name }
     suspend fun setAlmostThereEnabled(value: Boolean) = update { it[KEY_REMIND_ALMOST] = value }
     suspend fun setEatingWindowClosingEnabled(value: Boolean) = update { it[KEY_REMIND_WINDOW] = value }
@@ -149,6 +152,7 @@ class SettingsRepo @Inject constructor(
         it[KEY_SAVE_PHOTO] = s.savePhotoLocally
         it[KEY_AI_ENABLED] = s.aiFeaturesEnabled
         it[KEY_WEIGHT_KG] = s.weightUnitKg
+        it[KEY_ENERGY_KJ] = s.energyUnitKj
         it[KEY_GOAL_KCAL] = s.goals.kcal
         it[KEY_GOAL_PROTEIN] = s.goals.proteinG
         it[KEY_GOAL_CARBS] = s.goals.carbsG
@@ -194,6 +198,7 @@ class SettingsRepo @Inject constructor(
         savePhotoLocally = this[KEY_SAVE_PHOTO] ?: false,
         aiFeaturesEnabled = this[KEY_AI_ENABLED] ?: true,
         weightUnitKg = this[KEY_WEIGHT_KG] ?: true,
+        energyUnitKj = this[KEY_ENERGY_KJ] ?: false,
         goals = NutritionGoals(
             kcal = this[KEY_GOAL_KCAL] ?: 2000,
             proteinG = this[KEY_GOAL_PROTEIN] ?: 150,
@@ -234,6 +239,7 @@ class SettingsRepo @Inject constructor(
         val KEY_SAVE_PHOTO = booleanPreferencesKey("save_photo_locally")
         val KEY_AI_ENABLED = booleanPreferencesKey("ai_features_enabled")
         val KEY_WEIGHT_KG = booleanPreferencesKey("weight_unit_kg")
+        val KEY_ENERGY_KJ = booleanPreferencesKey("energy_unit_kj")
         val KEY_GOAL_KCAL = intPreferencesKey("goal_kcal")
         val KEY_GOAL_PROTEIN = intPreferencesKey("goal_protein")
         val KEY_GOAL_CARBS = intPreferencesKey("goal_carbs")

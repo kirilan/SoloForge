@@ -42,6 +42,8 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.kbul.spicycrab.R
+import com.kbul.spicycrab.ui.common.energyUnit
+import com.kbul.spicycrab.ui.common.energyInt
 import com.kbul.spicycrab.data.prefs.BodyProfile
 import com.kbul.spicycrab.domain.profile.ActivityLevel
 import com.kbul.spicycrab.domain.profile.GoalCalculator
@@ -305,13 +307,13 @@ private fun SuggestionDetails(suggestion: GoalSuggestion, heightCm: Int?, useKg:
     val g = suggestion.goals
     Text(stringResource(R.string.profile_suggestion_title), style = MaterialTheme.typography.titleMedium)
     Text(
-        stringResource(R.string.profile_suggestion_kcal, g.kcal),
+        stringResource(R.string.profile_suggestion_kcal, energyInt(g.kcal), energyUnit()),
         style = MaterialTheme.typography.headlineSmall,
         fontWeight = FontWeight.SemiBold,
     )
     Text(stringResource(R.string.profile_suggestion_macros, g.proteinG, g.carbsG, g.fatG, g.fiberG))
     Text(
-        stringResource(R.string.profile_maintenance, suggestion.maintenanceKcal),
+        stringResource(R.string.profile_maintenance, energyInt(suggestion.maintenanceKcal), energyUnit()),
         style = MaterialTheme.typography.bodyMedium,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
     )

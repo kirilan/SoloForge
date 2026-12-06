@@ -95,6 +95,7 @@ class SettingsViewModel @Inject constructor(
     }
 
     fun setWeightUnitKg(value: Boolean) = viewModelScope.launch { settings.setWeightUnitKg(value) }
+    fun setEnergyUnitKj(value: Boolean) = viewModelScope.launch { settings.setEnergyUnitKj(value) }
 
     fun setGoals(goals: NutritionGoals) = viewModelScope.launch { settings.setGoals(goals) }
 

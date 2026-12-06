@@ -17,8 +17,11 @@
     <string name="label_item">Item</string>
     <string name="label_comment">Comment</string>
     <string name="label_grams">Grams</string>
-    <string name="label_calories">Calories</string>
     <string name="label_calories_kcal">Calories (kcal)</string>
+    <string name="label_energy_kj">Energy (kJ)</string>
+    <string name="manual_energy_kj_required">Energy (kJ) *</string>
+    <string name="unit_kcal">kcal</string>
+    <string name="unit_kj">kJ</string>
     <string name="label_protein_g">Protein (g)</string>
     <string name="label_carbs_g">Carbs (g)</string>
     <string name="label_fat_g">Fat (g)</string>
@@ -73,7 +76,7 @@
     <!-- Home -->
     <string name="home_today">Today</string>
     <string name="home_progress_calendar">Progress calendar</string>
-    <string name="home_kcal_of">%1$d / %2$d kcal</string>
+    <string name="home_kcal_of">%1$d / %2$d %3$s</string>
     <string name="home_kcal_bonus_suffix">" (+%1$d from training)"</string>
     <string name="home_no_events">No events logged for this day.</string>
     <string name="home_journal">Journal</string>
@@ -86,7 +89,7 @@
     <string name="home_eating_window">Eating window</string>
     <string name="home_until_window_closes">%1$s until window closes</string>
     <string name="home_todays_nutrition">Today\'s nutrition</string>
-    <string name="home_kcal_from_training">+%1$d kcal from training</string>
+    <string name="home_kcal_from_training">+%1$d %2$s from training</string>
     <plurals name="home_meals_tracked">
         <item quantity="one">%d meal tracked today</item>
         <item quantity="other">%d meals tracked today</item>
@@ -115,7 +118,7 @@
     <string name="food_analyze_photo">Analyze photo</string>
     <string name="food_empty_ai">No meals logged yet. Analyze a photo or add a manual meal.</string>
     <string name="food_empty_manual">No meals logged yet. Add a manual meal.</string>
-    <string name="food_macros_line">%1$d kcal · P%2$d / C%3$d / F%4$d</string>
+    <string name="food_macros_line">%1$d %5$s · P%2$d / C%3$d / F%4$d</string>
     <string name="food_edit_title">Edit meal</string>
     <string name="food_reanalyze_hint">Add a comment describing the meal to re-analyze without a photo.</string>
     <string name="food_delete_entry">Delete entry</string>
@@ -245,6 +248,7 @@
     <string name="settings_merge">Merge</string>
     <string name="settings_replace_everything">Replace everything</string>
     <string name="settings_use_kg">Use kilograms</string>
+    <string name="settings_use_kj">Show energy in kilojoules (kJ)</string>
     <string name="settings_weigh_in_reminder">Weekly weigh-in reminder</string>
     <string name="settings_day">Day</string>
     <string name="settings_hour">Hour</string>
@@ -364,9 +368,9 @@
     <string name="profile_pace_fast">Faster</string>
     <string name="profile_pace_per_week">%1$s %2$s per week</string>
     <string name="profile_suggestion_title">Suggested daily target</string>
-    <string name="profile_suggestion_kcal">%1$d kcal</string>
+    <string name="profile_suggestion_kcal">%1$d %2$s</string>
     <string name="profile_suggestion_macros">Protein %1$d g · Carbs %2$d g · Fat %3$d g · Fiber %4$d g</string>
-    <string name="profile_maintenance">About %1$d kcal a day keeps your current weight.</string>
+    <string name="profile_maintenance">About %1$d %2$s a day keeps your current weight.</string>
     <string name="profile_eta">At this pace you\'d reach your goal around %1$s.</string>
     <string name="profile_need_weight">Enter your current weight to see a suggested daily target.</string>
     <string name="profile_need_logged_weight">Log a weigh-in on the Weight tab to see a suggested daily target.</string>

@@ -15,8 +15,11 @@
     <string name="label_item">食物</string>
     <string name="label_comment">備註</string>
     <string name="label_grams">公克</string>
-    <string name="label_calories">熱量</string>
     <string name="label_calories_kcal">熱量（大卡）</string>
+    <string name="label_energy_kj">能量（千焦）</string>
+    <string name="manual_energy_kj_required">能量（千焦）*</string>
+    <string name="unit_kcal">大卡</string>
+    <string name="unit_kj">千焦</string>
     <string name="label_protein_g">蛋白質（公克）</string>
     <string name="label_carbs_g">碳水化合物（公克）</string>
     <string name="label_fat_g">脂肪（公克）</string>
@@ -71,7 +74,7 @@
     <!-- Home -->
     <string name="home_today">今天</string>
     <string name="home_progress_calendar">進度日曆</string>
-    <string name="home_kcal_of">%1$d / %2$d 大卡</string>
+    <string name="home_kcal_of">%1$d / %2$d %3$s</string>
     <string name="home_kcal_bonus_suffix">（訓練 +%1$d）</string>
     <string name="home_no_events">這一天沒有紀錄。</string>
     <string name="home_journal">日記</string>
@@ -84,7 +87,7 @@
     <string name="home_eating_window">進食時段</string>
     <string name="home_until_window_closes">距離進食時段結束還有 %1$s</string>
     <string name="home_todays_nutrition">今日營養</string>
-    <string name="home_kcal_from_training">訓練消耗 +%1$d 大卡</string>
+    <string name="home_kcal_from_training">訓練消耗 +%1$d %2$s</string>
     <plurals name="home_meals_tracked">
         <item quantity="other">今天已記錄 %d 餐</item>
     </plurals>
@@ -112,7 +115,7 @@
     <string name="food_analyze_photo">分析照片</string>
     <string name="food_empty_ai">還沒有餐點紀錄。分析一張照片，或手動新增餐點。</string>
     <string name="food_empty_manual">還沒有餐點紀錄。手動新增一餐吧。</string>
-    <string name="food_macros_line">%1$d 大卡 · 蛋白質 %2$d / 碳水 %3$d / 脂肪 %4$d</string>
+    <string name="food_macros_line">%1$d %5$s · 蛋白質 %2$d / 碳水 %3$d / 脂肪 %4$d</string>
     <string name="food_edit_title">編輯餐點</string>
     <string name="food_reanalyze_hint">新增描述這餐的備註，就能在沒有照片的情況下重新分析。</string>
     <string name="food_delete_entry">刪除紀錄</string>
@@ -241,6 +244,7 @@
     <string name="settings_merge">合併</string>
     <string name="settings_replace_everything">全部取代</string>
     <string name="settings_use_kg">使用公斤</string>
+    <string name="settings_use_kj">以千焦（kJ）顯示能量</string>
     <string name="settings_weigh_in_reminder">每週量體重提醒</string>
     <string name="settings_day">星期</string>
     <string name="settings_hour">時</string>
@@ -359,9 +363,9 @@
     <string name="profile_pace_fast">較快</string>
     <string name="profile_pace_per_week">每週 %1$s %2$s</string>
     <string name="profile_suggestion_title">建議的每日目標</string>
-    <string name="profile_suggestion_kcal">%1$d 大卡</string>
+    <string name="profile_suggestion_kcal">%1$d %2$s</string>
     <string name="profile_suggestion_macros">蛋白質 %1$d 克 · 碳水 %2$d 克 · 脂肪 %3$d 克 · 膳食纖維 %4$d 克</string>
-    <string name="profile_maintenance">每天約 %1$d 大卡可維持目前體重。</string>
+    <string name="profile_maintenance">每天約 %1$d %2$s可維持目前體重。</string>
     <string name="profile_eta">照這個速度，你大約會在 %1$s 達到目標。</string>
     <string name="profile_need_weight">輸入目前體重即可查看建議的每日目標。</string>
     <string name="profile_need_logged_weight">在「體重」分頁記錄一次體重即可查看建議的每日目標。</string>

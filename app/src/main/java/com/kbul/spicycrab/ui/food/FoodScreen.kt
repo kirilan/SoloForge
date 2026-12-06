@@ -27,6 +27,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.kbul.spicycrab.R
+import com.kbul.spicycrab.ui.common.energyUnit
+import com.kbul.spicycrab.ui.common.energyInt
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.kbul.spicycrab.data.db.entities.FoodEntry
@@ -176,7 +178,7 @@ private fun FoodRow(entry: FoodEntry, onClick: () -> Unit) {
         Column(Modifier.padding(14.dp)) {
             Text(entry.itemName, style = MaterialTheme.typography.titleMedium)
             Text(
-                stringResource(R.string.food_macros_line, entry.kcal.toInt(), entry.proteinG.toInt(), entry.carbsG.toInt(), entry.fatG.toInt()),
+                stringResource(R.string.food_macros_line, energyInt(entry.kcal), entry.proteinG.toInt(), entry.carbsG.toInt(), entry.fatG.toInt(), energyUnit()),
                 style = MaterialTheme.typography.bodyMedium,
             )
             val edited = entry.lastModifiedEpoch > entry.timestampEpoch

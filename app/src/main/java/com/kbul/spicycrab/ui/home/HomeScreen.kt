@@ -46,6 +46,8 @@ import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import com.kbul.spicycrab.R
+import com.kbul.spicycrab.ui.common.energyUnit
+import com.kbul.spicycrab.ui.common.energyInt
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -271,7 +273,7 @@ private fun CompactDaySelector(
 @Composable
 private fun CompactMarkers(day: CalendarDaySummary) {
     Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
-        Text(stringResource(R.string.home_kcal_of, day.kcal.toInt(), day.calorieBudget), style = MaterialTheme.typography.labelMedium)
+        Text(stringResource(R.string.home_kcal_of, energyInt(day.kcal), energyInt(day.calorieBudget), energyUnit()), style = MaterialTheme.typography.labelMedium)
         if (day.meals.isNotEmpty()) Marker(MaterialTheme.colorScheme.primary)
         if (day.fasts.isNotEmpty()) Marker(MaterialTheme.colorScheme.tertiary)
         if (day.workouts.isNotEmpty()) Marker(MaterialTheme.colorScheme.secondary)
@@ -373,8 +375,8 @@ private fun SelectedDayDetails(
 
         val workoutBonus = day.calorieBudget - day.baseCalorieGoal
         Text(
-            stringResource(R.string.home_kcal_of, day.kcal.toInt(), day.calorieBudget) +
-                if (workoutBonus > 0) stringResource(R.string.home_kcal_bonus_suffix, workoutBonus) else "",
+            stringResource(R.string.home_kcal_of, energyInt(day.kcal), energyInt(day.calorieBudget), energyUnit()) +
+                if (workoutBonus > 0) stringResource(R.string.home_kcal_bonus_suffix, energyInt(workoutBonus)) else "",
             style = MaterialTheme.typography.bodyLarge,
             color = goalColor(day.kcal, day.calorieBudget.toDouble()),
         )
@@ -398,7 +400,7 @@ private fun SelectedDayDetails(
         day.meals.forEach { meal ->
             EventLine(
                 label = stringResource(R.string.home_event_meal),
-                value = "${meal.itemName} - ${meal.kcal.toInt()} kcal",
+                value = "${meal.itemName} - ${energyInt(meal.kcal)} ${energyUnit()}",
                 color = MaterialTheme.colorScheme.primary,
             )
         }
@@ -599,19 +601,19 @@ private fun NutritionTile(
             Text(stringResource(R.string.home_todays_nutrition), style = MaterialTheme.typography.titleLarge)
             Row(verticalAlignment = Alignment.Bottom) {
                 Text(
-                    "${kcal.toInt()}",
+                    "${energyInt(kcal)}",
                     style = MaterialTheme.typography.displayMedium,
                     color = goalColor(kcal, adjustedKcalGoal.toDouble()),
                 )
                 Text(
-                    " / $adjustedKcalGoal kcal",
+                    " / ${energyInt(adjustedKcalGoal)} ${energyUnit()}",
                     style = MaterialTheme.typography.titleMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
             if (workoutBonusKcal > 0) {
                 Text(
-                    stringResource(R.string.home_kcal_from_training, workoutBonusKcal),
+                    stringResource(R.string.home_kcal_from_training, energyInt(workoutBonusKcal), energyUnit()),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.primary,
                 )

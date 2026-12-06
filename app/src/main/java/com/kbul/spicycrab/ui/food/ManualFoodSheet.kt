@@ -27,6 +27,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.kbul.spicycrab.R
+import com.kbul.spicycrab.ui.common.LocalEnergyKj
+import com.kbul.spicycrab.ui.common.EnergyField
 import com.kbul.spicycrab.data.db.entities.FoodEntry
 import com.kbul.spicycrab.domain.nutrition.hasValidNutrition
 import com.kbul.spicycrab.ui.common.DateTimeField
@@ -83,7 +85,10 @@ fun ManualFoodSheet(
                 onApply = { newGrams -> draft = scaleEntry(draft, newGrams) },
                 modifier = Modifier.fillMaxWidth(),
             )
-            NumField(stringResource(R.string.manual_kcal_required), draft.kcal) { draft = draft.copy(kcal = it) }
+            EnergyField(
+                stringResource(if (LocalEnergyKj.current) R.string.manual_energy_kj_required else R.string.manual_kcal_required),
+                draft.kcal,
+            ) { draft = draft.copy(kcal = it) }
             NumField(stringResource(R.string.label_protein_g), draft.proteinG) { draft = draft.copy(proteinG = it) }
             NumField(stringResource(R.string.label_carbs_g), draft.carbsG) { draft = draft.copy(carbsG = it) }
             NumField(stringResource(R.string.label_fat_g), draft.fatG) { draft = draft.copy(fatG = it) }

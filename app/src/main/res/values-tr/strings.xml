@@ -15,8 +15,11 @@
     <string name="label_item">Yiyecek</string>
     <string name="label_comment">Yorum</string>
     <string name="label_grams">Gram</string>
-    <string name="label_calories">Kalori</string>
     <string name="label_calories_kcal">Kalori (kcal)</string>
+    <string name="label_energy_kj">Enerji (kJ)</string>
+    <string name="manual_energy_kj_required">Enerji (kJ) *</string>
+    <string name="unit_kcal">kcal</string>
+    <string name="unit_kj">kJ</string>
     <string name="label_protein_g">Protein (g)</string>
     <string name="label_carbs_g">Karbonhidrat (g)</string>
     <string name="label_fat_g">Yağ (g)</string>
@@ -71,7 +74,7 @@
     <!-- Home -->
     <string name="home_today">Bugün</string>
     <string name="home_progress_calendar">İlerleme takvimi</string>
-    <string name="home_kcal_of">%1$d / %2$d kcal</string>
+    <string name="home_kcal_of">%1$d / %2$d %3$s</string>
     <string name="home_kcal_bonus_suffix">" (+%1$d antrenmandan)"</string>
     <string name="home_no_events">Bu gün için kayıt yok.</string>
     <string name="home_journal">Günlük</string>
@@ -84,7 +87,7 @@
     <string name="home_eating_window">Yeme penceresi</string>
     <string name="home_until_window_closes">Pencerenin kapanmasına %1$s</string>
     <string name="home_todays_nutrition">Bugünkü beslenme</string>
-    <string name="home_kcal_from_training">Antrenmandan +%1$d kcal</string>
+    <string name="home_kcal_from_training">Antrenmandan +%1$d %2$s</string>
     <plurals name="home_meals_tracked">
         <item quantity="one">Bugün %d öğün kaydedildi</item>
         <item quantity="other">Bugün %d öğün kaydedildi</item>
@@ -113,7 +116,7 @@
     <string name="food_analyze_photo">Fotoğrafı analiz et</string>
     <string name="food_empty_ai">Henüz öğün kaydı yok. Bir fotoğraf analiz edin veya elle öğün ekleyin.</string>
     <string name="food_empty_manual">Henüz öğün kaydı yok. Elle bir öğün ekleyin.</string>
-    <string name="food_macros_line">%1$d kcal · P%2$d / K%3$d / Y%4$d</string>
+    <string name="food_macros_line">%1$d %5$s · P%2$d / K%3$d / Y%4$d</string>
     <string name="food_edit_title">Öğünü düzenle</string>
     <string name="food_reanalyze_hint">Fotoğrafsız yeniden analiz için öğünü tarif eden bir yorum ekleyin.</string>
     <string name="food_delete_entry">Kaydı sil</string>
@@ -243,6 +246,7 @@
     <string name="settings_merge">Birleştir</string>
     <string name="settings_replace_everything">Her şeyi değiştir</string>
     <string name="settings_use_kg">Kilogram kullan</string>
+    <string name="settings_use_kj">Enerjiyi kilojoule (kJ) olarak göster</string>
     <string name="settings_weigh_in_reminder">Haftalık tartılma hatırlatıcısı</string>
     <string name="settings_day">Gün</string>
     <string name="settings_hour">Saat</string>
@@ -362,9 +366,9 @@
     <string name="profile_pace_fast">Daha hızlı</string>
     <string name="profile_pace_per_week">Haftada %1$s %2$s</string>
     <string name="profile_suggestion_title">Önerilen günlük hedef</string>
-    <string name="profile_suggestion_kcal">%1$d kcal</string>
+    <string name="profile_suggestion_kcal">%1$d %2$s</string>
     <string name="profile_suggestion_macros">Protein %1$d g · Karbonhidrat %2$d g · Yağ %3$d g · Lif %4$d g</string>
-    <string name="profile_maintenance">Günde yaklaşık %1$d kcal mevcut kilonuzu korur.</string>
+    <string name="profile_maintenance">Günde yaklaşık %1$d %2$s mevcut kilonuzu korur.</string>
     <string name="profile_eta">Bu hızla hedefinize yaklaşık %1$s tarihinde ulaşırsınız.</string>
     <string name="profile_need_weight">Önerilen günlük hedefi görmek için mevcut kilonuzu girin.</string>
     <string name="profile_need_logged_weight">Önerilen günlük hedefi görmek için Kilo sekmesinde bir tartı kaydı ekleyin.</string>

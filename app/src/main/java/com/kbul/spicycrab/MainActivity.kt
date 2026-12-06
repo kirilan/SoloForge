@@ -4,7 +4,14 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
+import com.kbul.spicycrab.data.prefs.SettingsRepo
+import com.kbul.spicycrab.ui.common.LocalEnergyKj
+import kotlinx.coroutines.flow.map
 import com.kbul.spicycrab.domain.fasting.FastingRepository
 import com.kbul.spicycrab.domain.health.HealthConnectRepository
 import com.kbul.spicycrab.domain.workout.WorkoutRepository
@@ -20,13 +27,18 @@ class MainActivity : ComponentActivity() {
     @Inject lateinit var fastingRepository: FastingRepository
     @Inject lateinit var healthConnect: HealthConnectRepository
     @Inject lateinit var workoutRepository: WorkoutRepository
+    @Inject lateinit var settingsRepo: SettingsRepo
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
+            val energyKj by remember { settingsRepo.settings.map { it.energyUnitKj } }
+                .collectAsStateWithLifecycle(initialValue = false)
             SpicyCrabTheme {
-                AppNav()
+                CompositionLocalProvider(LocalEnergyKj provides energyKj) {
+                    AppNav()
+                }
             }
         }
     }

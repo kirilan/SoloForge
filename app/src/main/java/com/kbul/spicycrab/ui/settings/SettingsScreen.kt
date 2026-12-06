@@ -52,6 +52,9 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.LaunchedEffect
 import com.kbul.spicycrab.BuildConfig
 import com.kbul.spicycrab.R
+import kotlin.math.roundToInt
+import com.kbul.spicycrab.ui.common.energyLabel
+import com.kbul.spicycrab.ui.common.EnergyField
 import com.kbul.spicycrab.data.backup.AutoBackupStatus
 import com.kbul.spicycrab.data.prefs.NutritionGoals
 import com.kbul.spicycrab.domain.fasting.FastingMode
@@ -148,6 +151,7 @@ fun SettingsScreen(viewModel: SettingsViewModel = hiltViewModel()) {
 
         SectionCard(stringResource(R.string.nav_weight)) {
             SwitchRow(stringResource(R.string.settings_use_kg), s.weightUnitKg, viewModel::setWeightUnitKg)
+            SwitchRow(stringResource(R.string.settings_use_kj), s.energyUnitKj, viewModel::setEnergyUnitKj)
             SwitchRow(stringResource(R.string.settings_weigh_in_reminder), s.weighInEnabled, viewModel::setWeighInEnabled)
             if (s.weighInEnabled) {
                 WeighInTimeRow(
@@ -266,7 +270,7 @@ private fun ApiKeyField(hasKey: Boolean, onSet: (String) -> Unit, onClear: () ->
 
 @Composable
 private fun GoalsForm(goals: NutritionGoals, onChange: (NutritionGoals) -> Unit) {
-    NumField(stringResource(R.string.label_calories_kcal), goals.kcal) { onChange(goals.copy(kcal = it)) }
+    EnergyField(energyLabel(), goals.kcal.toDouble()) { onChange(goals.copy(kcal = it.roundToInt())) }
     NumField(stringResource(R.string.label_protein_g), goals.proteinG) { onChange(goals.copy(proteinG = it)) }
     NumField(stringResource(R.string.label_carbs_g), goals.carbsG) { onChange(goals.copy(carbsG = it)) }
     NumField(stringResource(R.string.label_fat_g), goals.fatG) { onChange(goals.copy(fatG = it)) }

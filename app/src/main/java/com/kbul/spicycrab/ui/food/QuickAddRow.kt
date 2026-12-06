@@ -24,6 +24,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.kbul.spicycrab.R
+import com.kbul.spicycrab.ui.common.energyUnit
+import com.kbul.spicycrab.ui.common.energyInt
 import com.kbul.spicycrab.data.db.entities.MealPreset
 
 @Composable
@@ -68,7 +70,7 @@ private fun PresetChip(preset: MealPreset, onLog: () -> Unit, onDelete: () -> Un
                 overflow = TextOverflow.Ellipsis,
             )
             Text(
-                stringResource(R.string.food_macros_line, preset.kcal.toInt(), preset.proteinG.toInt(), preset.carbsG.toInt(), preset.fatG.toInt()),
+                stringResource(R.string.food_macros_line, energyInt(preset.kcal), preset.proteinG.toInt(), preset.carbsG.toInt(), preset.fatG.toInt(), energyUnit()),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

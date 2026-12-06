@@ -15,8 +15,11 @@
     <string name="label_item">Блюдо</string>
     <string name="label_comment">Комментарий</string>
     <string name="label_grams">Граммы</string>
-    <string name="label_calories">Калории</string>
     <string name="label_calories_kcal">Калории (ккал)</string>
+    <string name="label_energy_kj">Энергия (кДж)</string>
+    <string name="manual_energy_kj_required">Энергия (кДж) *</string>
+    <string name="unit_kcal">ккал</string>
+    <string name="unit_kj">кДж</string>
     <string name="label_protein_g">Белки (г)</string>
     <string name="label_carbs_g">Углеводы (г)</string>
     <string name="label_fat_g">Жиры (г)</string>
@@ -71,7 +74,7 @@
     <!-- Home -->
     <string name="home_today">Сегодня</string>
     <string name="home_progress_calendar">Календарь прогресса</string>
-    <string name="home_kcal_of">%1$d / %2$d ккал</string>
+    <string name="home_kcal_of">%1$d / %2$d %3$s</string>
     <string name="home_kcal_bonus_suffix">" (+%1$d за тренировку)"</string>
     <string name="home_no_events">За этот день нет записей.</string>
     <string name="home_journal">Дневник</string>
@@ -84,7 +87,7 @@
     <string name="home_eating_window">Пищевое окно</string>
     <string name="home_until_window_closes">%1$s до закрытия окна</string>
     <string name="home_todays_nutrition">Питание за сегодня</string>
-    <string name="home_kcal_from_training">+%1$d ккал за тренировку</string>
+    <string name="home_kcal_from_training">+%1$d %2$s за тренировку</string>
     <plurals name="home_meals_tracked">
         <item quantity="one">Сегодня записан %d приём пищи</item>
         <item quantity="few">Сегодня записано %d приёма пищи</item>
@@ -115,7 +118,7 @@
     <string name="food_analyze_photo">Анализ фото</string>
     <string name="food_empty_ai">Приёмов пищи пока нет. Проанализируйте фото или добавьте приём пищи вручную.</string>
     <string name="food_empty_manual">Приёмов пищи пока нет. Добавьте приём пищи вручную.</string>
-    <string name="food_macros_line">%1$d ккал · Б%2$d / У%3$d / Ж%4$d</string>
+    <string name="food_macros_line">%1$d %5$s · Б%2$d / У%3$d / Ж%4$d</string>
     <string name="food_edit_title">Изменить приём пищи</string>
     <string name="food_reanalyze_hint">Добавьте комментарий с описанием блюда, чтобы повторить анализ без фото.</string>
     <string name="food_delete_entry">Удалить запись</string>
@@ -247,6 +250,7 @@
     <string name="settings_merge">Объединить</string>
     <string name="settings_replace_everything">Заменить всё</string>
     <string name="settings_use_kg">Использовать килограммы</string>
+    <string name="settings_use_kj">Показывать энергию в килоджоулях (кДж)</string>
     <string name="settings_weigh_in_reminder">Еженедельное напоминание о взвешивании</string>
     <string name="settings_day">День</string>
     <string name="settings_hour">Час</string>
@@ -368,9 +372,9 @@
     <string name="profile_pace_fast">Быстрее</string>
     <string name="profile_pace_per_week">%1$s %2$s в неделю</string>
     <string name="profile_suggestion_title">Рекомендуемая дневная цель</string>
-    <string name="profile_suggestion_kcal">%1$d ккал</string>
+    <string name="profile_suggestion_kcal">%1$d %2$s</string>
     <string name="profile_suggestion_macros">Белки %1$d г · Углеводы %2$d г · Жиры %3$d г · Клетчатка %4$d г</string>
-    <string name="profile_maintenance">Около %1$d ккал в день сохраняют ваш текущий вес.</string>
+    <string name="profile_maintenance">Около %1$d %2$s в день сохраняют ваш текущий вес.</string>
     <string name="profile_eta">В таком темпе вы достигнете цели примерно к %1$s.</string>
     <string name="profile_need_weight">Введите текущий вес, чтобы увидеть рекомендуемую дневную цель.</string>
     <string name="profile_need_logged_weight">Добавьте взвешивание на вкладке «Вес», чтобы увидеть рекомендуемую дневную цель.</string>
