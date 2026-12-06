@@ -52,6 +52,7 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.LaunchedEffect
 import com.kbul.spicycrab.BuildConfig
 import com.kbul.spicycrab.R
+import com.kbul.spicycrab.network.AnalysisEndpoint
 import kotlin.math.roundToInt
 import com.kbul.spicycrab.ui.common.energyLabel
 import com.kbul.spicycrab.ui.common.EnergyField
@@ -115,6 +116,8 @@ fun SettingsScreen(viewModel: SettingsViewModel = hiltViewModel()) {
                     customModelId = s.foodAnalysisModelCustomId,
                     onSelect = viewModel::setFoodAnalysisModel,
                     onCustomIdChange = viewModel::setFoodAnalysisModelCustomId,
+                    endpoint = s.foodAnalysisEndpoint,
+                    onEndpointChange = viewModel::setFoodAnalysisEndpoint,
                 )
             } else {
                 Text(
@@ -493,6 +496,8 @@ private fun AnalysisModelPicker(
     customModelId: String,
     onSelect: (String) -> Unit,
     onCustomIdChange: (String) -> Unit,
+    endpoint: String,
+    onEndpointChange: (String) -> Unit,
 ) {
     Text(
         stringResource(R.string.settings_ai_model_title),
@@ -553,6 +558,20 @@ private fun AnalysisModelPicker(
                 label = { Text(stringResource(R.string.settings_ai_model_custom_field)) },
                 placeholder = { Text("vendor/model-name") },
                 singleLine = true,
+                modifier = Modifier.fillMaxWidth(),
+            )
+            val endpointInvalid = endpoint.isNotBlank() && !AnalysisEndpoint.isAllowed(endpoint)
+            OutlinedTextField(
+                value = endpoint,
+                onValueChange = onEndpointChange,
+                label = { Text(stringResource(R.string.settings_ai_endpoint_field)) },
+                placeholder = { Text("http://192.168.1.20:11434/v1") },
+                supportingText = {
+                    Text(stringResource(if (endpointInvalid) R.string.settings_ai_endpoint_invalid else R.string.settings_ai_endpoint_hint))
+                },
+                isError = endpointInvalid,
+                singleLine = true,
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri),
                 modifier = Modifier.fillMaxWidth(),
             )
         }

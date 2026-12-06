@@ -94,6 +94,8 @@ class SettingsViewModel @Inject constructor(
         settings.setFoodAnalysisModelCustomId(modelId)
     }
 
+    fun setFoodAnalysisEndpoint(url: String) = viewModelScope.launch { settings.setFoodAnalysisEndpoint(url) }
+
     fun setWeightUnitKg(value: Boolean) = viewModelScope.launch { settings.setWeightUnitKg(value) }
     fun setEnergyUnitKj(value: Boolean) = viewModelScope.launch { settings.setEnergyUnitKj(value) }
 

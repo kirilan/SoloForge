@@ -74,6 +74,8 @@ data class AppSettings(
     // domain import; FoodAnalysisModels.resolve treats anything it doesn't know as the default.
     val foodAnalysisModel: String = DEFAULT_ANALYSIS_MODEL_TOKEN,
     val foodAnalysisModelCustomId: String = "",
+    // OpenAI-compatible base URL, used only with the custom model; blank means OpenRouter.
+    val foodAnalysisEndpoint: String = "",
     val customFastHours: Int = 48,
     val profile: BodyProfile = BodyProfile(),
     // Display only: energy is always stored in kcal.
@@ -119,6 +121,8 @@ class SettingsRepo @Inject constructor(
     suspend fun setFoodAnalysisModelCustomId(modelId: String) = update {
         it[KEY_FOOD_MODEL_CUSTOM] = modelId.trim().take(MAX_MODEL_ID_LENGTH)
     }
+
+    suspend fun setFoodAnalysisEndpoint(url: String) = update { it[KEY_FOOD_ENDPOINT] = url.trim().take(500) }
 
     // HC change token is device-specific operational state — not observed by UI, not backed up.
     suspend fun healthChangeCursor(): Pair<String, String>? {
@@ -176,6 +180,7 @@ class SettingsRepo @Inject constructor(
         // A model preference, not a secret — it restores with the rest of the settings.
         it[KEY_FOOD_MODEL] = s.foodAnalysisModel
         it[KEY_FOOD_MODEL_CUSTOM] = s.foodAnalysisModelCustomId
+        it[KEY_FOOD_ENDPOINT] = s.foodAnalysisEndpoint
         it[KEY_CUSTOM_FAST_HOURS] = s.customFastHours
         it.putProfile(s.profile)
     }
@@ -223,6 +228,7 @@ class SettingsRepo @Inject constructor(
         healthLastSyncEpoch = this[KEY_HEALTH_LAST_SYNC] ?: 0L,
         foodAnalysisModel = this[KEY_FOOD_MODEL] ?: DEFAULT_ANALYSIS_MODEL_TOKEN,
         foodAnalysisModelCustomId = this[KEY_FOOD_MODEL_CUSTOM] ?: "",
+        foodAnalysisEndpoint = this[KEY_FOOD_ENDPOINT] ?: "",
         customFastHours = this[KEY_CUSTOM_FAST_HOURS] ?: 48,
         profile = BodyProfile(
             heightCm = this[KEY_HEIGHT_CM],
@@ -264,6 +270,7 @@ class SettingsRepo @Inject constructor(
         val KEY_HEALTH_TOKEN_TYPES = stringPreferencesKey("health_change_token_types")
         val KEY_FOOD_MODEL = stringPreferencesKey("food_analysis_model")
         val KEY_FOOD_MODEL_CUSTOM = stringPreferencesKey("food_analysis_model_custom")
+        val KEY_FOOD_ENDPOINT = stringPreferencesKey("food_analysis_endpoint")
         val KEY_CUSTOM_FAST_HOURS = intPreferencesKey("custom_fast_hours")
         val KEY_HEIGHT_CM = intPreferencesKey("profile_height_cm")
         val KEY_SEX = stringPreferencesKey("profile_sex")

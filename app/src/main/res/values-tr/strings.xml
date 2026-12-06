@@ -320,7 +320,10 @@
     <string name="settings_ai_model_open_note">Açık ağırlıklı model, OpenRouter üzerinden</string>
     <string name="settings_ai_model_proprietary_note">Tescilli model, OpenRouter üzerinden</string>
     <string name="settings_ai_model_measured_note">Değerler uygulamanın kendi test setinden gelir ve her sürümde yeniden ölçülür.</string>
-    <string name="settings_ai_model_custom_field">OpenRouter model kimliği</string>
+    <string name="settings_ai_model_custom_field">Model kimliği</string>
+    <string name="settings_ai_endpoint_field">API uç noktası (isteğe bağlı)</string>
+    <string name="settings_ai_endpoint_hint">Ollama veya LM Studio gibi OpenAI uyumlu herhangi bir sunucu. Boş bırakılırsa OpenRouter kullanılır. Fotoğraflarınız bu adrese gider.</string>
+    <string name="settings_ai_endpoint_invalid">https:// kullanın; http:// yalnızca bu cihaz veya yerel ağınız için.</string>
     <string name="settings_ai_model_custom_warning">Test edilmedi. Hız ve doğruluk bilinmiyor, yeniden denemek için daha güçlü bir model yok ve kimlik yanlışsa veya model kaldırıldıysa analiz başarısız olur.</string>
     <string name="analysis_retry_none">Seçtiğiniz modelin yeniden denemek için daha güçlü bir karşılığı yok. Ayrıntı eklemek daha çok yardımcı olur.</string>
     <!-- 0.9.0: custom fasts, weekly strip, body profile, BMI -->

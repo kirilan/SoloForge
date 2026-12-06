@@ -317,7 +317,10 @@
     <string name="settings_ai_model_open_note">开放权重模型，通过 OpenRouter 调用</string>
     <string name="settings_ai_model_proprietary_note">专有模型，通过 OpenRouter 调用</string>
     <string name="settings_ai_model_measured_note">这些数据来自本应用自己的测试集，每次发布时重新测量。</string>
-    <string name="settings_ai_model_custom_field">OpenRouter 模型 ID</string>
+    <string name="settings_ai_model_custom_field">模型 ID</string>
+    <string name="settings_ai_endpoint_field">API 端点（可选）</string>
+    <string name="settings_ai_endpoint_hint">任何兼容 OpenAI 的服务器，例如 Ollama 或 LM Studio。留空即使用 OpenRouter。照片将发送到此地址。</string>
+    <string name="settings_ai_endpoint_invalid">请使用 https://；http:// 仅限本设备或局域网。</string>
     <string name="settings_ai_model_custom_warning">未经测试。速度和准确度未知，没有可用于重试的更强模型；如果 ID 有误或模型已下线，分析将会失败。</string>
     <string name="analysis_retry_none">你选择的模型没有可用于重试的更强模型。补充细节更有帮助。</string>
     <!-- 0.9.0: custom fasts, weekly strip, body profile, BMI -->

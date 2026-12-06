@@ -323,7 +323,10 @@
     <string name="settings_ai_model_open_note">Modelo de pesos abertos, via OpenRouter</string>
     <string name="settings_ai_model_proprietary_note">Modelo proprietário, via OpenRouter</string>
     <string name="settings_ai_model_measured_note">Os números vêm do conjunto de testes do próprio app e são medidos de novo a cada versão.</string>
-    <string name="settings_ai_model_custom_field">ID do modelo no OpenRouter</string>
+    <string name="settings_ai_model_custom_field">ID do modelo</string>
+    <string name="settings_ai_endpoint_field">Endpoint da API (opcional)</string>
+    <string name="settings_ai_endpoint_hint">Qualquer servidor compatível com OpenAI, como Ollama ou LM Studio. Vazio significa OpenRouter. Suas fotos vão para este endereço.</string>
+    <string name="settings_ai_endpoint_invalid">Use https://, ou http:// apenas para este dispositivo ou sua rede local.</string>
     <string name="settings_ai_model_custom_warning">Não testado. A velocidade e a precisão são desconhecidas, não há modelo mais forte para tentar de novo e a análise falha se o ID estiver errado ou o modelo for retirado.</string>
     <string name="analysis_retry_none">O modelo escolhido não tem um modelo mais forte para tentar de novo. Adicionar detalhes ajuda mais.</string>
     <!-- 0.9.0: custom fasts, weekly strip, body profile, BMI -->

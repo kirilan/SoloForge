@@ -115,6 +115,8 @@ balanced        google/gemini-3.7-flash         -> retry: gemini-3.1-pro-preview
 open            deepseek/deepseek-v4.1-flash    -> no retry (nothing open-weight measures better)
 accurate        google/gemini-3.1-pro-preview   -> no retry (it is the ceiling)
 custom          <user-supplied id>              -> no retry, no measured labels
+                (+ optional endpoint: any OpenAI-compatible base URL, e.g. a local Ollama;
+                 blank = OpenRouter; the API key becomes optional)
 ```
 
 **There is still no automatic escalation.** One request per analysis; a second model is reached
@@ -210,7 +212,7 @@ F-Droid listing content is pulled from `fastlane/metadata/android/en-US/`. The O
 
 ## Privacy guarantees (don't break these)
 
-- **Only outbound host:** `openrouter.ai`. Only when the user explicitly analyzes a food photo or text description. With the AI toggle off, zero network calls. Verify with `adb shell` + a network monitor before any release.
+- **Only outbound host:** `openrouter.ai` — or, if the user picks the custom model and types an endpoint, that OpenAI-compatible server instead (https, or http only for localhost/private-network addresses; `AnalysisEndpoint` enforces it, since `network_security_config.xml` has to allow cleartext app-wide). Attribution headers and `json_object` mode go to OpenRouter only. Only when the user explicitly analyzes a food photo or text description. With the AI toggle off, zero network calls, whatever the endpoint. Verify with `adb shell` + a network monitor before any release.
 - No analytics SDKs. No crash reporters. No Firebase. No Google Play Services dependency.
 - No `READ_CONTACTS`, no `READ_LOGS`, no broad media permissions.
 - `INTERNET` is declared because Ktor needs it; nothing else should use it.

@@ -322,7 +322,10 @@
     <string name="settings_ai_model_open_note">Open-weight model, via OpenRouter</string>
     <string name="settings_ai_model_proprietary_note">Proprietary model, via OpenRouter</string>
     <string name="settings_ai_model_measured_note">Figures come from this app\'s own test set, re-measured each release.</string>
-    <string name="settings_ai_model_custom_field">OpenRouter model id</string>
+    <string name="settings_ai_model_custom_field">Model id</string>
+    <string name="settings_ai_endpoint_field">API endpoint (optional)</string>
+    <string name="settings_ai_endpoint_hint">Any OpenAI-compatible server, such as Ollama or LM Studio. Empty means OpenRouter. Your photos go to this address instead.</string>
+    <string name="settings_ai_endpoint_invalid">Use https://, or http:// only for this device or your local network.</string>
     <string name="settings_ai_model_custom_warning">Not tested. Speed and accuracy are unknown, there is no stronger model to retry with, and analysis fails if the id is wrong or the model is withdrawn.</string>
     <string name="analysis_retry_none">The model you chose has no stronger model to retry with. Adding details helps more.</string>
     <!-- 0.9.0: custom fasts, weekly strip, body profile, BMI -->

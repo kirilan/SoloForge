@@ -55,12 +55,22 @@ class OpenRouterClient internal constructor(engine: HttpClientEngine) {
         }
     }
 
+    /**
+     * [endpoint] is a user-entered OpenAI-compatible base URL, or null for OpenRouter. Anything
+     * OpenRouter-specific (attribution headers, json_object mode, which some local servers reject)
+     * is sent only to OpenRouter, and a keyless local server gets no Authorization header.
+     */
     suspend fun analyzeFood(
-        apiKey: String,
+        apiKey: String?,
         model: String,
         imageBase64Jpeg: String?,
         userComment: String,
+        endpoint: String? = null,
     ): Result<NutritionEstimateDto> = runCatching {
+        val url = if (endpoint == null) ENDPOINT else {
+            require(AnalysisEndpoint.isAllowed(endpoint)) { "Endpoint not allowed: $endpoint" }
+            AnalysisEndpoint.chatCompletionsUrl(endpoint)
+        }
         val systemMsg = ChatMessage(
             role = "system",
             content = JsonPrimitive(VisionPrompts.SYSTEM),
@@ -84,16 +94,18 @@ class OpenRouterClient internal constructor(engine: HttpClientEngine) {
         val request = ChatRequest(
             model = model,
             messages = listOf(systemMsg, ChatMessage(role = "user", content = userParts)),
-            responseFormat = ResponseFormat("json_object"),
+            responseFormat = if (endpoint == null) ResponseFormat("json_object") else null,
             temperature = ANALYSIS_TEMPERATURE,
         )
 
-        val resp: HttpResponse = client.post(ENDPOINT) {
+        val resp: HttpResponse = client.post(url) {
             headers {
-                append(HttpHeaders.Authorization, "Bearer $apiKey")
-                append("HTTP-Referer", APP_ATTRIBUTION_URL)
-                append("X-OpenRouter-Title", APP_ATTRIBUTION_TITLE)
-                append("X-Title", APP_ATTRIBUTION_TITLE)
+                if (!apiKey.isNullOrBlank()) append(HttpHeaders.Authorization, "Bearer $apiKey")
+                if (endpoint == null) {
+                    append("HTTP-Referer", APP_ATTRIBUTION_URL)
+                    append("X-OpenRouter-Title", APP_ATTRIBUTION_TITLE)
+                    append("X-Title", APP_ATTRIBUTION_TITLE)
+                }
             }
             contentType(ContentType.Application.Json)
             setBody(request)
@@ -101,7 +113,7 @@ class OpenRouterClient internal constructor(engine: HttpClientEngine) {
 
         val raw = resp.bodyAsText()
         if (!resp.status.isSuccess()) {
-            error("OpenRouter ${resp.status.value}: ${raw.take(400)}")
+            error("${if (endpoint == null) "OpenRouter" else url} ${resp.status.value}: ${raw.take(400)}")
         }
 
         val parsed = json.decodeFromString(ChatResponse.serializer(), raw)

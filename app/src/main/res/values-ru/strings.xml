@@ -326,7 +326,10 @@
     <string name="settings_ai_model_open_note">Модель с открытыми весами, через OpenRouter</string>
     <string name="settings_ai_model_proprietary_note">Проприетарная модель, через OpenRouter</string>
     <string name="settings_ai_model_measured_note">Цифры получены на собственном наборе тестов приложения и перепроверяются в каждом выпуске.</string>
-    <string name="settings_ai_model_custom_field">Идентификатор модели OpenRouter</string>
+    <string name="settings_ai_model_custom_field">Идентификатор модели</string>
+    <string name="settings_ai_endpoint_field">Адрес API (необязательно)</string>
+    <string name="settings_ai_endpoint_hint">Любой OpenAI-совместимый сервер, например Ollama или LM Studio. Пусто — OpenRouter. Фото будут отправляться на этот адрес.</string>
+    <string name="settings_ai_endpoint_invalid">Используйте https:// или http:// только для этого устройства или локальной сети.</string>
     <string name="settings_ai_model_custom_warning">Не тестировалась. Скорость и точность неизвестны, более сильной модели для повтора нет, а анализ не выполнится, если идентификатор неверен или модель отозвана.</string>
     <string name="analysis_retry_none">У выбранной модели нет более сильной модели для повтора. Уточнение деталей помогает больше.</string>
     <!-- 0.9.0: custom fasts, weekly strip, body profile, BMI -->

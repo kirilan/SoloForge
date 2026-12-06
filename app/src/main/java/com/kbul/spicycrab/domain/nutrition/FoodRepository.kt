@@ -175,10 +175,15 @@ class FoodRepository @Inject constructor(
         if (!settings.current().aiFeaturesEnabled) {
             return Result.failure(IllegalStateException(context.getString(R.string.error_ai_disabled)))
         }
+        val s = settings.current()
+        val endpoint = s.foodAnalysisEndpoint.takeIf { s.foodAnalysisModel == FoodAnalysisModels.TOKEN_CUSTOM && it.isNotBlank() }
+        // A local server usually needs no key, so only OpenRouter insists on one.
         val key = keyStore.getOpenRouterKey()
-            ?: return Result.failure(IllegalStateException(context.getString(R.string.error_no_api_key)))
+        if (key == null && endpoint == null) {
+            return Result.failure(IllegalStateException(context.getString(R.string.error_no_api_key)))
+        }
 
-        val result = runCatching { analyzeWithModel(key, model, base64, comment) }
+        val result = runCatching { analyzeWithModel(key, model, base64, comment, endpoint) }
         result.exceptionOrNull()?.let { if (it is CancellationException) throw it }
         return result
     }
@@ -304,14 +309,15 @@ class FoodRepository @Inject constructor(
     fun mostRecentEpoch(entries: List<FoodEntry>): Long? = entries.firstOrNull()?.timestampEpoch
 
     private suspend fun analyzeWithModel(
-        key: String,
+        key: String?,
         model: String,
         base64: String?,
         comment: String,
+        endpoint: String?,
     ): NutritionEstimate =
         if (!settings.current().aiFeaturesEnabled) {
             throw IllegalStateException(context.getString(R.string.error_ai_disabled))
-        } else client.analyzeFood(key, model, base64, comment).getOrThrow().let { dto ->
+        } else client.analyzeFood(key, model, base64, comment, endpoint).getOrThrow().let { dto ->
             NutritionEstimate(
                 itemName = dto.itemName,
                 grams = dto.estimatedGrams,

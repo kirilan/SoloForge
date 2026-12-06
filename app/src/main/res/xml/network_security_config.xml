@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Cleartext is allowed so a user-entered local model server (Ollama, LM Studio) can be reached
+     over plain http. This config can't express "private addresses only"; AnalysisEndpoint enforces
+     that, and the food-analysis client is the app's only network caller. -->
+<network-security-config xmlns:tools="http://schemas.android.com/tools">
+    <base-config cleartextTrafficPermitted="true" tools:ignore="InsecureBaseConfiguration" />
+</network-security-config>
