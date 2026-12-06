@@ -11,10 +11,13 @@ Está construida en torno a la propiedad local de tus datos:
 
 Funciones:
 
-* Temporizador de ayuno intermitente con modos 12:12, 14:10, 16:8, 18:6, 20:4 y 36 horas, o un ayuno personalizado de hasta 7 días
+* Temporizador de ayuno intermitente con modos 12:12, 14:10, 16:8, 18:6, 20:4, 23:1 y 36 horas, o un ayuno personalizado de hasta 7 días
 * Franja semanal (lun–dom) con las horas de ayuno y rachas que cuentan cada día que abarca un ayuno
+* Muestra cuándo termina tu ayuno y cuándo toca el siguiente, en el panel y en un widget de pantalla de inicio
 * Recordatorios de ayuno según tu estado, sin spam diario de notificaciones
-* Análisis de fotos de comida con tu propia clave de API de OpenRouter
+* Análisis de fotos o descripciones de comida con tu propia clave de API de OpenRouter, o con tu propio servidor compatible con OpenAI, como un Ollama local
+* Escaneo opcional de códigos de barras de alimentos envasados, con los valores de la etiqueta de Open Food Facts
+* Energía en kcal o kJ
 * Registro manual de comidas y estimaciones de macros editables
 * Objetivos locales de calorías y macros, con una calculadora opcional que los sugiere a partir de tu altura, edad, actividad y ritmo
 * Historial de peso con gráfica, línea de peso objetivo e IMC con rango saludable
@@ -22,6 +25,6 @@ Funciones:
 * Panel de ayuno, nutrición, peso, tiempo de ejercicio y rachas
 * Notas de diario en el calendario de progreso
 
-Solo Forge solo envía una petición de red cuando inicias el análisis de una foto de comida. Esa petición va a OpenRouter con la clave de API que tú proporcionas. Todas las comidas guardadas, registros de peso, ejercicios, historial de ayunos, ajustes y exportaciones permanecen en tu dispositivo.
+Solo Forge solo envía una petición de red cuando usas una de dos funciones opcionales. El análisis de comida envía tu foto o descripción a OpenRouter con la clave de API que tú proporcionas, o a un servidor que indiques tú. La búsqueda por código de barras, desactivada por defecto, solo envía el número del código escaneado a Open Food Facts. Todas las comidas guardadas, registros de peso, ejercicios, historial de ayunos, ajustes y exportaciones permanecen en tu dispositivo.
 
 Solo Forge tiene licencia GPL-3.0.

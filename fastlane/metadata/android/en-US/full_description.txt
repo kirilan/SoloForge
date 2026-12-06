@@ -11,10 +11,13 @@ It is built around local data ownership:
 
 Features:
 
-* Intermittent fasting timer with 12:12, 14:10, 16:8, 18:6, 20:4, and 36 hour modes, or a custom fast of up to 7 days
+* Intermittent fasting timer with 12:12, 14:10, 16:8, 18:6, 20:4, 23:1, and 36 hour modes, or a custom fast of up to 7 days
 * Mon–Sun strip of hours fasted, with streaks that count every day a fast spans
+* See when your fast ends and when the next one is due, on the dashboard and on a home-screen widget
 * State-driven fasting reminders instead of daily notification spam
-* Food photo analysis using your own OpenRouter API key
+* Food photo or text analysis using your own OpenRouter API key, or your own OpenAI-compatible server such as a local Ollama
+* Optional barcode scan for packaged food, with label values from Open Food Facts
+* Energy shown in kcal or kJ
 * Manual meal entry and editable macro estimates
 * Local calorie and macro goals, with an optional calculator that suggests them from your height, age, activity, and pace
 * Weight history with charting, a goal-weight line, and BMI with a healthy range
@@ -23,6 +26,6 @@ Features:
 * Daily journal notes on the progress calendar
 * Optional Health Connect sync for weight, workouts and meals, so entries recorded by a scale, tracker or another food app do not need retyping
 
-Solo Forge sends a network request only when you start food photo analysis. That request goes to OpenRouter using the API key you provide. All saved meals, weight entries, workouts, fasting history, settings, and exports remain local to your device.
+Solo Forge sends a network request only when you use one of two opt-in features. Food analysis sends your photo or description to OpenRouter with the API key you provide, or to a server you enter yourself. Barcode lookup, off by default, sends only the scanned barcode number to Open Food Facts. All saved meals, weight entries, workouts, fasting history, settings, and exports remain local to your device.
 
 Solo Forge is licensed under GPL-3.0.
