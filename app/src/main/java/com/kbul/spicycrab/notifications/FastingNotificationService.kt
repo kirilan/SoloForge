@@ -114,6 +114,10 @@ class FastingNotificationService : Service() {
             .setOnlyAlertOnce(true)
             .setPriority(NotificationCompat.PRIORITY_LOW)
             .setContentIntent(pi)
+            // Android 14+ lets users swipe away even ongoing notifications; a running fast re-posts.
+            .setDeleteIntent(
+                PendingIntent.getService(this, 1, restoreIntent(this), PendingIntent.FLAG_IMMUTABLE),
+            )
             .build()
     }
 
@@ -126,6 +130,7 @@ class FastingNotificationService : Service() {
         private const val NOTIF_ID = 1001
         const val ACTION_START = "com.kbul.spicycrab.action.START_FAST"
         const val ACTION_STOP = "com.kbul.spicycrab.action.STOP_FAST"
+        const val ACTION_RESTORE = "com.kbul.spicycrab.action.RESTORE_FAST"
         const val EXTRA_START_EPOCH = "start_epoch"
         const val EXTRA_TARGET_SECONDS = "target_seconds"
         const val EXTRA_MODE_DISPLAY = "mode_display"
@@ -141,6 +146,9 @@ class FastingNotificationService : Service() {
             putExtra(EXTRA_TARGET_SECONDS, targetSeconds)
             putExtra(EXTRA_MODE_DISPLAY, modeDisplay)
         }
+
+        fun restoreIntent(context: Context): Intent =
+            Intent(context, FastingNotificationService::class.java).apply { action = ACTION_RESTORE }
 
         fun stopIntent(context: Context): Intent =
             Intent(context, FastingNotificationService::class.java).apply { action = ACTION_STOP }
