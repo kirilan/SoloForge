@@ -10,6 +10,7 @@ enum class FastingMode(
     SIXTEEN_EIGHT("16:8", 16, 8),
     EIGHTEEN_SIX("18:6", 18, 6),
     TWENTY_FOUR("20:4", 20, 4),
+    TWENTY_THREE_ONE("23:1", 23, 1),
     THIRTY_SIX_HOUR("36h", 36, 12),
     CUSTOM("", 0, 0);
 

@@ -59,6 +59,7 @@ import com.kbul.spicycrab.domain.workout.WorkoutMode
 import com.kbul.spicycrab.data.prefs.BodyProfile
 import com.kbul.spicycrab.ui.common.formatHms
 import com.kbul.spicycrab.ui.weight.WeightGoalProgress
+import com.kbul.spicycrab.ui.fasting.FastingEventLine
 import com.kbul.spicycrab.ui.fasting.FastingModeChips
 import com.kbul.spicycrab.ui.fasting.ProgressRing
 import com.kbul.spicycrab.ui.nav.TopLevelDest
@@ -505,6 +506,7 @@ private fun FastingTile(
                 recent != null && isInEatingWindow(recent, now) -> EatingWindowContent(recent, now, state.selectedMode, state.customFastHours, onModeSelected, onStart)
                 else -> IdleContent(state.selectedMode, state.customFastHours, onModeSelected, onStart)
             }
+            FastingEventLine(state.fastingEvent, now)
         }
     }
 }

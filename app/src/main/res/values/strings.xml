@@ -48,6 +48,9 @@
     <string name="fasting_ready">Ready when you are</string>
     <string name="fasting_remaining">Remaining</string>
     <string name="fasting_goal_reached">Goal reached</string>
+    <string name="fasting_event_fast_ends">Fast ends</string>
+    <string name="fasting_event_next_starts">Next fast starts</string>
+    <string name="fasting_event_next_due">Next fast was due</string>
     <string name="fasting_done">Done</string>
     <string name="fasting_mode_elapsed">Mode %1$s · %2$s elapsed</string>
     <string name="fasting_edit_start">Edit start</string>

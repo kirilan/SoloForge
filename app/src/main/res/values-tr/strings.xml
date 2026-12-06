@@ -46,6 +46,9 @@
     <string name="fasting_ready">Hazır olduğunuzda başlayın</string>
     <string name="fasting_remaining">Kalan</string>
     <string name="fasting_goal_reached">Hedefe ulaşıldı</string>
+    <string name="fasting_event_fast_ends">Oruç bitiyor</string>
+    <string name="fasting_event_next_starts">Sonraki oruç başlıyor</string>
+    <string name="fasting_event_next_due">Sonraki oruç zamanı geçti</string>
     <string name="fasting_done">Bitti</string>
     <string name="fasting_mode_elapsed">Mod %1$s · %2$s geçti</string>
     <string name="fasting_edit_start">Başlangıcı düzenle</string>

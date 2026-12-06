@@ -46,6 +46,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.kbul.spicycrab.data.db.entities.FastSession
 import com.kbul.spicycrab.domain.fasting.FastingMode
+import com.kbul.spicycrab.domain.fasting.nextFastingEvent
 import com.kbul.spicycrab.ui.common.formatHms
 import java.time.Instant
 import java.time.LocalDate
@@ -137,6 +138,8 @@ fun FastingScreen(
                 modifier = Modifier.fillMaxWidth().height(56.dp),
             ) { Text(stringResource(R.string.fasting_start)) }
         }
+
+        FastingEventLine(nextFastingEvent(listOfNotNull(active) + state.history, now), now, Modifier.fillMaxWidth())
 
         if (active != null || state.weekFastedSeconds.any { it > 0 }) {
             WeekStrip(state.weekStart, state.weekFastedSeconds, today = Instant.ofEpochMilli(now).atZone(ZoneId.systemDefault()).toLocalDate())

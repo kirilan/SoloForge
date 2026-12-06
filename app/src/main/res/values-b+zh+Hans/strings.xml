@@ -46,6 +46,9 @@
     <string name="fasting_ready">准备好就开始吧</string>
     <string name="fasting_remaining">剩余</string>
     <string name="fasting_goal_reached">已达成目标</string>
+    <string name="fasting_event_fast_ends">断食结束</string>
+    <string name="fasting_event_next_starts">下次断食开始</string>
+    <string name="fasting_event_next_due">下次断食本应开始</string>
     <string name="fasting_done">完成</string>
     <string name="fasting_mode_elapsed">模式 %1$s · 已进行 %2$s</string>
     <string name="fasting_edit_start">编辑开始时间</string>

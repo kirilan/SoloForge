@@ -11,9 +11,11 @@ import com.kbul.spicycrab.data.db.entities.WorkoutSession
 import com.kbul.spicycrab.data.prefs.BodyProfile
 import com.kbul.spicycrab.data.prefs.NutritionGoals
 import com.kbul.spicycrab.data.prefs.SettingsRepo
+import com.kbul.spicycrab.domain.fasting.FastingEvent
 import com.kbul.spicycrab.domain.fasting.FastingMode
 import com.kbul.spicycrab.domain.fasting.FastingRepository
 import com.kbul.spicycrab.domain.fasting.StreakCalculator
+import com.kbul.spicycrab.domain.fasting.nextFastingEvent
 import com.kbul.spicycrab.domain.nutrition.FoodRepository
 import com.kbul.spicycrab.domain.weight.WeightRepository
 import com.kbul.spicycrab.domain.workout.WorkoutRepository
@@ -58,6 +60,7 @@ data class HomeUiState(
     val nowMs: Long = System.currentTimeMillis(),
     val activeFast: FastSession? = null,
     val mostRecentFast: FastSession? = null,
+    val fastingEvent: FastingEvent? = null,
     val streak: Int = 0,
     val selectedMode: FastingMode = FastingMode.SIXTEEN_EIGHT,
     val customFastHours: Int = FastingMode.DEFAULT_CUSTOM_HOURS,
@@ -160,6 +163,7 @@ class HomeViewModel @Inject constructor(
             activeFast = fasts.firstOrNull { it.endEpoch == null },
             mostRecentFast = fasts.firstOrNull { it.endEpoch != null && it.completed },
             streak = StreakCalculator.currentStreak(fasts, now, zone),
+            fastingEvent = nextFastingEvent(fasts, now),
             customFastHours = s.customFastHours,
             profile = s.profile,
             selectedMode = mode,

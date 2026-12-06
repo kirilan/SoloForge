@@ -46,6 +46,9 @@
     <string name="fasting_ready">Prêt quand vous l\'êtes</string>
     <string name="fasting_remaining">Restant</string>
     <string name="fasting_goal_reached">Objectif atteint</string>
+    <string name="fasting_event_fast_ends">Fin du jeûne</string>
+    <string name="fasting_event_next_starts">Prochain jeûne</string>
+    <string name="fasting_event_next_due">Prochain jeûne prévu</string>
     <string name="fasting_done">Terminé</string>
     <string name="fasting_mode_elapsed">Mode %1$s · %2$s écoulé</string>
     <string name="fasting_edit_start">Modifier le début</string>

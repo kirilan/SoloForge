@@ -46,6 +46,9 @@
     <string name="fasting_ready">Listo cuando tú lo estés</string>
     <string name="fasting_remaining">Restante</string>
     <string name="fasting_goal_reached">Objetivo logrado</string>
+    <string name="fasting_event_fast_ends">El ayuno termina</string>
+    <string name="fasting_event_next_starts">El próximo ayuno empieza</string>
+    <string name="fasting_event_next_due">El próximo ayuno tocaba</string>
     <string name="fasting_done">Hecho</string>
     <string name="fasting_mode_elapsed">Modo %1$s · %2$s transcurrido</string>
     <string name="fasting_edit_start">Editar inicio</string>
