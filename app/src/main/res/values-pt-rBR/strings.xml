@@ -166,6 +166,8 @@
     <string name="error_ai_disabled">Os recursos de IA estão desativados nos Ajustes.</string>
     <string name="error_barcode_disabled">A busca por código de barras está desativada nas Configurações.</string>
     <string name="food_scan_barcode_cd">Ler um código de barras</string>
+    <string name="food_day_today">Hoje</string>
+    <string name="food_day_yesterday">Ontem</string>
     <string name="scan_hint">Aponte a câmera para o código de barras</string>
     <string name="barcode_found_notice">Do Open Food Facts, por 100 g. Use “Ajustar peso total” para informar quanto você comeu.</string>
     <string name="barcode_not_found">O código %1$s não está no Open Food Facts. Digite os valores do rótulo.</string>

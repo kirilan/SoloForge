@@ -36,7 +36,14 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.kbul.spicycrab.data.db.entities.FoodEntry
 import com.kbul.spicycrab.data.db.entities.MealPreset
+import android.text.format.DateFormat
+import androidx.compose.material3.Surface
+import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalLocale
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import java.time.Instant
+import java.time.LocalDate
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 
@@ -187,21 +194,47 @@ private fun FoodListContent(
                 }
                 return@Column
             }
+            val days = remember(entries) { groupByDay(entries, ZoneId.systemDefault()) }
             LazyColumn(
                 modifier = Modifier.fillMaxSize().padding(horizontal = 16.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
                 contentPadding = androidx.compose.foundation.layout.PaddingValues(vertical = 12.dp),
             ) {
-                items(entries, key = { it.id }) { entry -> FoodRow(entry, onClick = { onRowClick(entry) }) }
+                days.forEach { day ->
+                    stickyHeader(key = "day-${day.date}") { DayHeader(day.date) }
+                    items(day.entries, key = { it.id }) { entry -> FoodRow(entry, onClick = { onRowClick(entry) }) }
+                }
             }
         }
     }
 }
 
 @Composable
+private fun DayHeader(date: LocalDate) {
+    val locale = LocalLocale.current.platformLocale
+    val today = LocalDate.now()
+    val label = when (date) {
+        today -> stringResource(R.string.food_day_today)
+        today.minusDays(1) -> stringResource(R.string.food_day_yesterday)
+        else -> {
+            val skeleton = if (date.year == today.year) "EEEMMMd" else "EEEMMMdy"
+            DateTimeFormatter.ofPattern(DateFormat.getBestDateTimePattern(locale, skeleton), locale).format(date)
+        }
+    }
+    Surface(color = MaterialTheme.colorScheme.surface, modifier = Modifier.fillMaxWidth()) {
+        Text(
+            label,
+            style = MaterialTheme.typography.titleSmall,
+            color = MaterialTheme.colorScheme.primary,
+            modifier = Modifier.padding(vertical = 6.dp).semantics { heading() },
+        )
+    }
+}
+
+@Composable
 private fun FoodRow(entry: FoodEntry, onClick: () -> Unit) {
     val zone = ZoneId.systemDefault()
-    val formatter = DateTimeFormatter.ofPattern("MMM d · HH:mm")
+    val formatter = DateTimeFormatter.ofPattern("HH:mm")
     val ts = formatter.format(Instant.ofEpochMilli(entry.timestampEpoch).atZone(zone))
 
     ElevatedCard(Modifier.fillMaxWidth().clickable(onClick = onClick)) {
