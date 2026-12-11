@@ -167,6 +167,8 @@
     <string name="error_ai_disabled">Функции ИИ отключены в настройках.</string>
     <string name="error_barcode_disabled">Поиск по штрихкоду отключён в настройках.</string>
     <string name="food_scan_barcode_cd">Сканировать штрихкод</string>
+    <string name="food_day_today">Сегодня</string>
+    <string name="food_day_yesterday">Вчера</string>
     <string name="scan_hint">Наведите камеру на штрихкод</string>
     <string name="barcode_found_notice">Из Open Food Facts, на 100 г. Нажмите «Изменить общий вес», чтобы указать, сколько вы съели.</string>
     <string name="barcode_not_found">Штрихкода %1$s нет в Open Food Facts. Введите значения с этикетки.</string>

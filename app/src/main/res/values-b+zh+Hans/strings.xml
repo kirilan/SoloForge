@@ -164,6 +164,8 @@
     <string name="error_ai_disabled">AI 功能已在设置中关闭。</string>
     <string name="error_barcode_disabled">条形码查询已在设置中关闭。</string>
     <string name="food_scan_barcode_cd">扫描条形码</string>
+    <string name="food_day_today">今天</string>
+    <string name="food_day_yesterday">昨天</string>
     <string name="scan_hint">将相机对准条形码</string>
     <string name="barcode_found_notice">来自 Open Food Facts，每 100 克。用“调整总重量”设置你吃了多少。</string>
     <string name="barcode_not_found">Open Food Facts 中没有条形码 %1$s。请按包装标签输入数值。</string>

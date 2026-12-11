@@ -165,6 +165,8 @@
     <string name="error_ai_disabled">KI-Funktionen sind in den Einstellungen deaktiviert.</string>
     <string name="error_barcode_disabled">Die Barcode-Suche ist in den Einstellungen ausgeschaltet.</string>
     <string name="food_scan_barcode_cd">Barcode scannen</string>
+    <string name="food_day_today">Heute</string>
+    <string name="food_day_yesterday">Gestern</string>
     <string name="scan_hint">Richte die Kamera auf den Barcode</string>
     <string name="barcode_found_notice">Von Open Food Facts, pro 100 g. Mit „Gesamtgewicht anpassen“ stellst du ein, wie viel du gegessen hast.</string>
     <string name="barcode_not_found">Barcode %1$s ist nicht in Open Food Facts. Gib die Werte vom Etikett ein.</string>
