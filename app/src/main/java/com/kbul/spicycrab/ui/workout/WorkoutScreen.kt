@@ -68,7 +68,7 @@ fun WorkoutScreen(viewModel: WorkoutViewModel = hiltViewModel()) {
     }
 
     Column(
-        Modifier.fillMaxSize().padding(20.dp).verticalScroll(rememberScrollState()),
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         Text(stringResource(R.string.nav_workout), style = MaterialTheme.typography.headlineMedium)
