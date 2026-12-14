@@ -164,6 +164,8 @@
     <string name="error_ai_disabled">AI 功能已在設定中停用。</string>
     <string name="error_barcode_disabled">條碼查詢已在設定中關閉。</string>
     <string name="food_scan_barcode_cd">掃描條碼</string>
+    <string name="food_day_today">今天</string>
+    <string name="food_day_yesterday">昨天</string>
     <string name="scan_hint">將相機對準條碼</string>
     <string name="barcode_found_notice">來自 Open Food Facts，每 100 公克。用「調整總重量」設定你吃了多少。</string>
     <string name="barcode_not_found">Open Food Facts 中沒有條碼 %1$s。請依包裝標示輸入數值。</string>

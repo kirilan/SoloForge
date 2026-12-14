@@ -167,6 +167,8 @@
     <string name="error_ai_disabled">AI features are disabled in Settings.</string>
     <string name="error_barcode_disabled">Barcode lookup is turned off in Settings.</string>
     <string name="food_scan_barcode_cd">Scan a barcode</string>
+    <string name="food_day_today">Today</string>
+    <string name="food_day_yesterday">Yesterday</string>
     <string name="scan_hint">Point the camera at the barcode</string>
     <string name="barcode_found_notice">From Open Food Facts, per 100 g. Use “Adjust total weight” to set how much you ate.</string>
     <string name="barcode_not_found">Barcode %1$s isn’t in Open Food Facts. Enter the values from the label.</string>

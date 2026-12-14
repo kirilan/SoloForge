@@ -166,6 +166,8 @@
     <string name="error_ai_disabled">Les fonctions d\'IA sont désactivées dans les réglages.</string>
     <string name="error_barcode_disabled">La recherche par code-barres est désactivée dans les paramètres.</string>
     <string name="food_scan_barcode_cd">Scanner un code-barres</string>
+    <string name="food_day_today">Aujourd\'hui</string>
+    <string name="food_day_yesterday">Hier</string>
     <string name="scan_hint">Dirigez l’appareil photo vers le code-barres</string>
     <string name="barcode_found_notice">Depuis Open Food Facts, pour 100 g. Utilisez « Ajuster le poids total » pour indiquer la quantité mangée.</string>
     <string name="barcode_not_found">Le code-barres %1$s n’est pas dans Open Food Facts. Saisissez les valeurs de l’étiquette.</string>
