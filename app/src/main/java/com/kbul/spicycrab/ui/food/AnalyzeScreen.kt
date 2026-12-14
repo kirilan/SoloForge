@@ -52,7 +52,7 @@ fun AnalyzeScreen(
 ) {
     val textOnly = imageFile == null
     Column(
-        Modifier.fillMaxSize().padding(16.dp).verticalScroll(rememberScrollState()),
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Text(stringResource(if (textOnly) R.string.analyze_describe_title else R.string.analyze_review_title), style = MaterialTheme.typography.headlineMedium)

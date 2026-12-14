@@ -5,6 +5,7 @@ import android.content.pm.PackageManager
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Surface
 import androidx.compose.material.icons.Icons
@@ -124,7 +125,7 @@ fun AppNav(viewModel: AppNavViewModel = hiltViewModel()) {
         NavHost(
             navController = navController,
             startDestination = TopLevelDest.Home.route,
-            modifier = Modifier.padding(padding)
+            modifier = Modifier.padding(padding).consumeWindowInsets(padding)
         ) {
             composable(TopLevelDest.Home.route) {
                 HomeScreen(
