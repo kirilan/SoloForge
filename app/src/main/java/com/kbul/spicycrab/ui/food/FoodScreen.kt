@@ -226,7 +226,7 @@ private fun DayHeader(date: LocalDate) {
             label,
             style = MaterialTheme.typography.titleSmall,
             color = MaterialTheme.colorScheme.primary,
-            modifier = Modifier.padding(vertical = 6.dp).semantics { heading() },
+            modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp).semantics { heading() },
         )
     }
 }
