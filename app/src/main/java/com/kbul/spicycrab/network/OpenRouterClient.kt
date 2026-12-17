@@ -101,7 +101,7 @@ suspend fun analyzeFood(
     val resp: HttpResponse = client.post(url) {
         headers {
             if (!apiKey.isNullOrBlank()) append(HttpHeaders.Authorization, "Bearer $apiKey")
-            // OpenRouter заголовки отключены для ProxyAPI
+            // OpenRouter заголовки отключеныдля ProxyAPI
         }
         contentType(ContentType.Application.Json)
         setBody(request)
