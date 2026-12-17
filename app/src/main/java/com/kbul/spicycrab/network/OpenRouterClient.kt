@@ -25,8 +25,8 @@ import kotlinx.serialization.json.put
 import javax.inject.Inject
 import javax.inject.Singleton
 
-private const val ENDPOINT = "https://openrouter.ai/api/v1/chat/completions"
-private const val APP_ATTRIBUTION_URL = "https://github.com/kirilan/SoloForge"
+private const val ENDPOINT = "https://api.proxyapi.ru/api/v1/chat/completions"
+private const val APP_ATTRIBUTION_URL = "https://github.com/dws74/SoloForge"
 private const val APP_ATTRIBUTION_TITLE = "Solo Forge"
 
 // Every eval number was measured at this value; tools/food_eval sends the same one.
