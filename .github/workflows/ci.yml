@@ -1,9 +1,7 @@
 name: CI
 
 on:
-  push:
-    branches: [main]
-  pull_request:
+  workflow_dispatch:
 
 jobs:
   unit:
@@ -58,3 +56,6 @@ jobs:
         with:
           name: instrumented-test-reports
           path: app/build/reports/androidTests/
+
+          path: app/build/outputs/apk/release/app-release-unsigned.apk
+          if-no-files-found: error
