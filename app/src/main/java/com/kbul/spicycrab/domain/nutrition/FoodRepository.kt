@@ -166,7 +166,7 @@ class FoodRepository @Inject constructor(
     suspend fun analyze(
         imageFile: File,
         comment: String,
-        model: String = FoodAnalysisModels.DEFAULT.modelId,
+        model: String,
     ): Result<NutritionEstimate> {
         val base64 = runCatching { ImageUtils.fileToBase64Jpeg(imageFile) }
             .getOrElse { return Result.failure(it) }
@@ -175,7 +175,7 @@ class FoodRepository @Inject constructor(
 
     suspend fun analyzeText(
         description: String,
-        model: String = FoodAnalysisModels.DEFAULT.modelId,
+        model: String,
     ): Result<NutritionEstimate> = analyzeOnce(null, description, model)
 
     private suspend fun analyzeOnce(

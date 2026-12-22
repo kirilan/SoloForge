@@ -287,11 +287,12 @@ class FoodViewModel @Inject constructor(
         if (path == null && updatedComment.isBlank()) return
         _editing.value = cur.copy(isReanalyzing = true, reanalyzeError = null, saveError = null)
         reanalysisJob?.cancel()
+        val model = analysisConfig.value.modelId
         reanalysisJob = viewModelScope.launch {
             val result = if (path != null) {
-                repository.analyze(File(path), updatedComment)
+                repository.analyze(File(path), updatedComment, model)
             } else {
-                repository.analyzeText(updatedComment)
+                repository.analyzeText(updatedComment, model)
             }
             _editing.value = result.fold(
                 onSuccess = { est ->
